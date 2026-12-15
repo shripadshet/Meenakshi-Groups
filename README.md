@@ -32,6 +32,7 @@ The **Community** page lists the group’s ventures — MyChits, ChitXpert, Suva
 ## Features
 
 - redBus design system: red primary actions, blue informational accents, soft pink surfaces, a 4px spacing scale, pinned 6–20px radii, soft two-layer elevation and Inter typography.
+- Home page service-products overview across Loans, Savings Products and Other Services, plus a complete financial solutions hero.
 - Light `#F2F2F8` canvas with soft `#FDE6E5` and accent `#FED9D5` section surfaces.
 - Responsive layouts for desktop, tablet and mobile.
 - Accessible mobile navigation with a focus trap, Escape handling and focus return.

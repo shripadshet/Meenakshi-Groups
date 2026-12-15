@@ -23,16 +23,18 @@ import Icon from './Icon.astro';
   <div class="shell relative pt-14 pb-24 sm:pt-20 sm:pb-28 lg:pt-24 lg:pb-32">
     <div class="grid items-center gap-20 lg:grid-cols-[1.02fr_0.98fr] lg:gap-14 xl:gap-20">
       <div class="max-w-[36rem]">
-        <p class="eyebrow hero-rise" style="--rise-delay: 60ms">Chit funds, thoughtfully done</p>
+        <p class="eyebrow hero-rise" style="--rise-delay: 60ms">Complete financial solutions</p>
 
         <h1 class="display-xl mt-6 hero-rise" style="--rise-delay: 140ms">
-          Building Financial <span class="relative inline-block text-gold-600">Trust,</span>
-          <em class="gold-text font-display italic">Together.</em>
+          Your Complete
+          <span class="relative inline-block text-gold-600">Financial</span>
+          <em class="gold-text font-display italic">Solutions Partner.</em>
         </h1>
 
         <p class="lead mt-6 max-w-[33rem] hero-rise" style="--rise-delay: 230ms">
-          Meenakshi Groups brings people together around shared financial goals — through
-          thoughtfully structured chit plans, transparent terms and guidance that puts members first.
+          From chit plans and loans to savings, investments and everyday payments — Meenakshi
+          Groups brings your financial needs together under one roof, with clear terms and guidance
+          that puts members first.
         </p>
 
         <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center hero-rise" style="--rise-delay: 320ms">
@@ -138,7 +140,11 @@ import Icon from './Icon.astro';
                   <span class="text-gold-300/75">Goal in view</span>
                   <span>Cycle end</span>
                 </div>
-                <svg viewBox="0 0 400 118" class="mt-3 h-auto w-full" preserveAspectRatio="none">
+                <svg
+                  viewBox="0 0 400 118"
+                  class="mt-3 h-auto w-full overflow-visible"
+                  preserveAspectRatio="none"
+                >
                   <defs>
                     <linearGradient id="heroChartFill" x1="0" y1="0" x2="0" y2="1">
                       <stop offset="0%" stop-color="var(--color-color-8)" stop-opacity="0.32" />
@@ -155,18 +161,37 @@ import Icon from './Icon.astro';
                     <line x1="0" y1="62" x2="400" y2="62" />
                     <line x1="0" y1="98" x2="400" y2="98" />
                   </g>
-                  <path
-                    d="M0 94c34-4 48-18 82-14 38 4 52-24 88-18 36 6 46-18 84-14 38 4 52-22 88-24 20-1 38 3 58 1v93H0Z"
-                    fill="url(#heroChartFill)"
-                  />
-                  <path
-                    d="M0 94c34-4 48-18 82-14 38 4 52-24 88-18 36 6 46-18 84-14 38 4 52-22 88-24 20-1 38 3 58 1"
+                  <g class="hero-chart-series">
+                    <path
+                      d="M0 94c34-4 48-18 82-14 38 4 52-24 88-18 36 6 46-18 84-14 38 4 52-22 88-24 20-1 38 3 58 1v93H0Z"
+                      fill="url(#heroChartFill)"
+                    />
+                    <path
+                      d="M0 94c34-4 48-18 82-14 38 4 52-24 88-18 36 6 46-18 84-14 38 4 52-22 88-24 20-1 38 3 58 1"
+                      fill="none"
+                      stroke="url(#heroChartLine)"
+                      stroke-width="2.4"
+                      stroke-linecap="round"
+                    />
+                  </g>
+                  <circle
+                    class="hero-chart-pulse"
+                    cx="400"
+                    cy="25"
+                    r="5"
                     fill="none"
-                    stroke="url(#heroChartLine)"
-                    stroke-width="2.4"
-                    stroke-linecap="round"
+                    stroke="var(--color-color-8)"
+                    stroke-width="1.5"
                   />
-                  <circle cx="400" cy="25" r="5" fill="var(--color-color-8)" stroke="var(--color-color-3)" stroke-width="3" />
+                  <circle
+                    class="hero-chart-dot"
+                    cx="400"
+                    cy="25"
+                    r="5"
+                    fill="var(--color-color-8)"
+                    stroke="var(--color-color-3)"
+                    stroke-width="3"
+                  />
                 </svg>
               </div>
 
@@ -185,18 +210,6 @@ import Icon from './Icon.astro';
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-
-        <div
-          class="animate-float absolute -top-9 left-2 z-20 hidden w-[12.5rem] items-center gap-3 rounded-2xl border border-navy-900/10 bg-white p-3.5 shadow-card sm:-top-14 sm:left-6 sm:flex sm:w-[13.5rem] lg:-left-2"
-        >
-          <span class="grid size-9 shrink-0 place-items-center rounded-full bg-gold-100 text-gold-700">
-            <Icon name="shield" class="size-[18px]" />
-          </span>
-          <div>
-            <p class="text-sm font-bold text-navy-950">Transparent by design</p>
-            <p class="mt-0.5 text-xs leading-snug text-navy-800">Clear terms at every step.</p>
           </div>
         </div>
 
@@ -285,9 +298,68 @@ import Icon from './Icon.astro';
     }
   }
 
+  .hero-chart-series {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: hero-chart-rise 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both;
+  }
+
+  .hero-chart-dot {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: hero-chart-dot 0.45s cubic-bezier(0.22, 1, 0.36, 1) 1.8s both;
+  }
+
+  .hero-chart-pulse {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: hero-chart-pulse 2.6s ease-out 2.2s infinite;
+  }
+
+  @keyframes hero-chart-rise {
+    from {
+      transform: scaleY(0.02);
+      opacity: 0.35;
+    }
+    to {
+      transform: scaleY(1);
+      opacity: 1;
+    }
+  }
+
+  @keyframes hero-chart-dot {
+    from {
+      transform: scale(0);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  @keyframes hero-chart-pulse {
+    0% {
+      transform: scale(1);
+      opacity: 0.55;
+    }
+    70%,
+    100% {
+      transform: scale(3.2);
+      opacity: 0;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .spin-slow {
+    .spin-slow,
+    .hero-chart-series,
+    .hero-chart-dot {
       animation: none;
+    }
+
+    .hero-chart-pulse {
+      display: none;
     }
   }
 </style>
