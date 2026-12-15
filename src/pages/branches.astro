@@ -1,0 +1,265 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import BranchCard from '../components/BranchCard.astro';
+import Icon from '../components/Icon.astro';
+import CTA from '../components/CTA.astro';
+import { branches } from '../data/branches';
+import { site } from '../data/site';
+
+const visitNotes = [
+  {
+    icon: 'calendar',
+    title: 'Plan your visit',
+    description:
+      'Call ahead or send a note so the right coordinator can keep time for your questions and walk you through the options.',
+    link: { label: 'Book a conversation', href: '/contact' },
+  },
+  {
+    icon: 'file',
+    title: 'What to bring',
+    description:
+      'A valid photo ID and any plan reference you may have are enough to begin. The team will guide you through anything else.',
+    link: { label: 'Ask what you need', href: '/contact' },
+  },
+  {
+    icon: 'clock',
+    title: 'Support hours',
+    description:
+      'Our branch hours are Monday to Saturday, 9:30 AM to 6:30 PM. Appointments are recommended for plan discussions.',
+    link: { label: `Call ${site.phoneDisplay}`, href: `tel:${site.phoneHref}` },
+  },
+];
+---
+
+<MainLayout
+  title="Branches"
+  description="Find the Meenakshi Groups head office in Banashankari and our Kengeri branch, with contact details and visiting hours."
+>
+  <PageHero
+    eyebrow="Our branches"
+    title="A local presence, with a"
+    accent="shared standard."
+    description="Some conversations are better in person. Visit a branch to understand a plan, review the details and meet the people who will support your journey."
+    current="Branches"
+  />
+
+  <section class="section-pad relative overflow-hidden bg-white">
+    <div class="absolute top-0 right-0 h-80 w-80 pattern-dots opacity-30" aria-hidden="true"></div>
+
+    <div class="shell relative">
+      <div class="flex flex-col gap-9 lg:flex-row lg:items-end lg:justify-between">
+        <div class="reveal">
+          <SectionHeading eyebrow="Find a branch">
+            <Fragment slot="title">
+              Closer than you might
+              <em class="font-display text-gold-600 italic">expect.</em>
+            </Fragment>
+            <p>
+              We have two offices in Bengaluru — our head office in Banashankari and our branch in
+              Kengeri. For a specific plan conversation, an appointment is always a good idea.
+            </p>
+          </SectionHeading>
+        </div>
+
+        <div class="reveal w-full max-w-sm lg:pb-1" style="--reveal-delay: 100ms">
+          <label for="branch-search" class="sr-only">Search branch locations by city, area or state</label>
+          <div class="relative">
+            <Icon
+              name="search"
+              class="pointer-events-none absolute top-1/2 left-4 size-[18px] -translate-y-1/2 text-navy-800"
+            />
+            <input
+              id="branch-search"
+              type="search"
+              class="form-input pr-11 pl-11"
+              placeholder="Search city, area or state…"
+              autocomplete="off"
+              data-branch-search
+            />
+            <button
+              type="button"
+              class="absolute top-1/2 right-3 hidden size-7 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-cream-200 text-navy-800 transition hover:bg-navy-900 hover:text-white"
+              aria-label="Clear branch search"
+              data-branch-clear
+            >
+              <Icon name="close" class="size-3.5" />
+            </button>
+          </div>
+          <p class="mt-2.5 px-1 text-xs font-medium text-navy-800" aria-live="polite" data-branch-count>
+            {branches.length} branch locations
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-12 grid gap-5 md:grid-cols-2" data-branch-grid>
+        {
+          branches.map((branch, index) => (
+            <div
+              data-branch-item
+              data-search={`${branch.name} ${branch.city} ${branch.state} ${branch.area} ${branch.address} ${branch.postalCode}`.toLowerCase()}
+            >
+              <BranchCard branch={branch} delay={60 + (index % 3) * 60} />
+            </div>
+          ))
+        }
+      </div>
+
+      <div
+        class="mt-6 hidden flex-col items-center rounded-xl border border-dashed border-navy-900/15 bg-cream-50 px-6 py-14 text-center"
+        data-branch-empty
+      >
+        <span class="grid size-12 place-items-center rounded-full bg-gold-100 text-gold-700">
+          <Icon name="map-pin" class="size-5" />
+        </span>
+        <h3 class="mt-4 font-display text-xl text-navy-950">No branches match that search.</h3>
+        <p class="mt-2 max-w-sm text-sm leading-relaxed text-navy-800">
+          Try a city or area name, or clear the search to see both of our locations.
+        </p>
+        <button type="button" class="btn btn-outline mt-5" data-branch-reset>
+          Show All Branches
+          <Icon name="refresh" class="text-gold-600" />
+        </button>
+      </div>
+
+      <p class="mt-7 flex items-center gap-2 text-xs text-navy-800">
+        <Icon name="info" class="size-3.5 shrink-0 text-gold-600" />
+        Both offices are open Monday to Saturday, 9:30 AM to 6:30 PM. Call ahead so the right
+        coordinator can keep time for your questions.
+      </p>
+    </div>
+  </section>
+
+  <section class="relative overflow-hidden brand-gradient py-16 text-white sm:py-20">
+    <div class="absolute inset-0 pattern-grid-light opacity-40" aria-hidden="true"></div>
+    <div class="absolute -top-32 right-[-10%] h-96 w-96 rounded-full bg-gold-500/12 blur-3xl" aria-hidden="true"></div>
+
+    <div class="shell relative">
+      <div class="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-20">
+        <div class="reveal">
+          <p class="eyebrow eyebrow-light">One network</p>
+          <h2 class="display-md mt-5 text-white">
+            Two offices. One shared
+            <em class="gold-text-light font-display italic">standard of care.</em>
+          </h2>
+          <p class="mt-4 max-w-lg text-sm leading-7 text-navy-100">
+            Wherever you meet us, the approach stays the same: clear explanations, documented steps
+            and a team that makes time for the questions that matter.
+          </p>
+        </div>
+
+        <div class="reveal grid grid-cols-2 gap-2.5 sm:grid-cols-3" style="--reveal-delay: 100ms">
+          {
+            branches.map((branch) => (
+              <a
+                href={`#${branch.id}`}
+                class="group flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3.5 transition hover:border-gold-400/35 hover:bg-white/[0.07]"
+              >
+                <span>
+                  <span class="block text-sm font-semibold text-white/85">{branch.name}</span>
+                  <span class="mt-0.5 block text-xs text-white">{branch.area}</span>
+                </span>
+                <span class="size-1.5 rounded-full bg-gold-400/60 transition group-hover:bg-gold-400"></span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad bg-cream-100">
+    <div class="shell">
+      <div class="reveal">
+        <SectionHeading eyebrow="Before you visit" align="center">
+          <Fragment slot="title">
+            A little preparation, a
+            <em class="font-display text-gold-600 italic">better conversation.</em>
+          </Fragment>
+          <p>
+            You do not need to have everything figured out. A few simple things help us make your
+            visit more useful.
+          </p>
+        </SectionHeading>
+      </div>
+
+      <div class="mt-12 grid gap-4 md:grid-cols-3">
+        {
+          visitNotes.map((note, index) => (
+            <article
+              class="group reveal flex h-full flex-col rounded-xl border border-navy-900/[0.08] bg-white p-6 transition-all duration-500 hover:-translate-y-1 hover:border-gold-400/50 hover:shadow-md sm:p-7"
+              style={`--reveal-delay: ${80 + index * 70}ms`}
+            >
+              <span class="grid size-11 place-items-center rounded-xl border border-gold-200 bg-gold-50 text-gold-700 transition-colors duration-500 group-hover:bg-gold-500 group-hover:text-color-1">
+                <Icon name={note.icon} class="size-5" />
+              </span>
+              <h3 class="mt-5 font-sans text-sm font-bold text-navy-950">{note.title}</h3>
+              <p class="mt-2 flex-1 text-sm leading-relaxed text-navy-800">{note.description}</p>
+              <a href={note.link.href} class="text-link mt-5 text-sm">
+                {note.link.label}
+                <Icon name="arrow-up-right" />
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CTA
+    title="Prefer to start with a conversation?"
+    description="Our team can help you compare branch options, plan details and visiting times before you make the trip."
+  />
+</MainLayout>
+
+<script>
+  const searchInput = document.querySelector('[data-branch-search]');
+  const branchItems = document.querySelectorAll('[data-branch-item]');
+  const branchCount = document.querySelector('[data-branch-count]');
+  const branchEmpty = document.querySelector('[data-branch-empty]');
+  const clearButton = document.querySelector('[data-branch-clear]');
+  const resetButton = document.querySelector('[data-branch-reset]');
+
+  const filterBranches = () => {
+    if (!searchInput) return;
+    const query = searchInput.value.trim().toLowerCase();
+    let visible = 0;
+
+    branchItems.forEach((item) => {
+      const matches = !query || (item.getAttribute('data-search') || '').includes(query);
+      item.hidden = !matches;
+      if (matches) visible += 1;
+    });
+
+    if (branchCount) {
+      branchCount.textContent = `${visible} ${visible === 1 ? 'branch location' : 'branch locations'}`;
+    }
+    if (branchEmpty) branchEmpty.classList.toggle('hidden', visible !== 0);
+    branchEmpty?.classList.toggle('flex', visible === 0);
+    if (clearButton) {
+      clearButton.classList.toggle('hidden', !query);
+      clearButton.classList.toggle('grid', Boolean(query));
+    }
+  };
+
+  searchInput?.addEventListener('input', filterBranches);
+  searchInput?.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      searchInput.value = '';
+      filterBranches();
+    }
+  });
+
+  clearButton?.addEventListener('click', () => {
+    searchInput.value = '';
+    filterBranches();
+    searchInput.focus();
+  });
+
+  resetButton?.addEventListener('click', () => {
+    searchInput.value = '';
+    filterBranches();
+    searchInput.focus();
+  });
+</script>

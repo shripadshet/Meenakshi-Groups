@@ -1,0 +1,200 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import AboutVisual from '../components/AboutVisual.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Icon from '../components/Icon.astro';
+import Stats from '../components/Stats.astro';
+import CTA from '../components/CTA.astro';
+import { commitments, principles, values } from '../data/content';
+
+const principleIcons: Record<string, string> = {
+  Transparency: 'eye',
+  Trust: 'shield',
+  Togetherness: 'users',
+  Stewardship: 'heart',
+};
+---
+
+<MainLayout
+  title="About Us"
+  description="Discover the thinking behind Meenakshi Groups — a modern chit fund experience rooted in trust, transparent processes and member-first service."
+>
+  <PageHero
+    eyebrow="About Meenakshi Groups"
+    title="Rooted in trust."
+    accent="Built for tomorrow."
+    description="We believe community-based savings should feel clear, personal and dependable. Our role is simple: bring people together around shared goals and make every step easy to understand."
+    current="About Us"
+  />
+
+  <section class="section-pad relative overflow-hidden bg-white">
+    <div class="absolute top-0 right-0 h-80 w-80 pattern-dots opacity-35" aria-hidden="true"></div>
+    <div class="shell relative">
+      <div class="grid items-center gap-16 lg:grid-cols-[1.02fr_0.98fr] lg:gap-20">
+        <div class="max-w-xl">
+          <div class="reveal">
+            <p class="eyebrow">Our story</p>
+            <h2 class="display-lg mt-5">
+              Financial progress should feel
+              <em class="font-display text-gold-600 italic">shared, not complicated.</em>
+            </h2>
+          </div>
+
+          <p class="lead mt-6 reveal" style="--reveal-delay: 100ms">
+            Meenakshi Groups was built around a straightforward idea: when people come together with
+            a clear plan, meaningful financial goals feel closer. Our chit plans are structured to
+            support that journey — with terms explained in plain language and support that stays close.
+          </p>
+
+          <p class="mt-4 text-sm leading-7 text-navy-800 reveal" style="--reveal-delay: 160ms">
+            We focus on the details that build confidence: documented schedules, responsive
+            coordinators and conversations that begin with listening. Whether a member is saving for
+            a home, education or a family milestone, the approach remains personal.
+          </p>
+
+          <blockquote class="mt-8 border-l-2 border-gold-500 pl-5 reveal" style="--reveal-delay: 220ms">
+            <p class="font-display text-[1.4rem] leading-snug tracking-[-0.01em] text-navy-950 italic">
+              “Trust is not claimed. It is built — one clear conversation at a time.”
+            </p>
+            <footer class="mt-3 text-xs font-bold tracking-[0.18em] text-gold-700 uppercase">
+              The Meenakshi Groups approach
+            </footer>
+          </blockquote>
+
+          <div class="mt-8 flex flex-wrap items-center gap-5 reveal" style="--reveal-delay: 280ms">
+            <a href="/chit-plans" class="btn btn-navy">
+              Explore Our Plans
+              <Icon name="arrow-right" class="text-gold-300" />
+            </a>
+            <a href="/contact" class="text-link">
+              Meet the team
+              <Icon name="arrow-up-right" />
+            </a>
+          </div>
+        </div>
+
+        <div class="reveal lg:pl-4" style="--reveal-delay: 100ms">
+          <AboutVisual />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad relative overflow-hidden bg-cream-100">
+    <div class="absolute top-10 right-0 h-72 w-72 rounded-full bg-gold-200/30 blur-3xl" aria-hidden="true"></div>
+    <div class="shell relative">
+      <div class="reveal">
+        <SectionHeading eyebrow="What guides us" align="center">
+          <Fragment slot="title">
+            Four principles. Every
+            <em class="font-display text-gold-600 italic">conversation.</em>
+          </Fragment>
+          <p>
+            Our values are not framed on a wall. They shape how we explain a plan, handle a question
+            and show up for members over time.
+          </p>
+        </SectionHeading>
+      </div>
+
+      <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
+        {
+          principles.map((principle, index) => (
+            <article
+              class="group reveal relative overflow-hidden rounded-xl border border-navy-900/[0.08] bg-white p-6 transition-all duration-500 hover:-translate-y-1 hover:border-gold-400/50 hover:shadow-md"
+              style={`--reveal-delay: ${100 + index * 70}ms`}
+            >
+              <span class="grid size-11 place-items-center rounded-xl border border-gold-200 bg-gold-50 text-gold-700 transition-colors duration-500 group-hover:bg-gold-500 group-hover:text-color-1">
+                <Icon name={principleIcons[principle.title] ?? 'sparkle'} class="size-5" />
+              </span>
+              <h3 class="mt-5 font-display text-xl text-navy-950">{principle.title}</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-navy-800">{principle.description}</p>
+              <span class="absolute right-5 bottom-4 font-display text-xs text-navy-900/15 italic">
+                0{index + 1}
+              </span>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad relative bg-white">
+    <div class="shell">
+      <div class="grid gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+        <div>
+          <div class="reveal">
+            <p class="eyebrow">Our commitments</p>
+            <h2 class="display-lg mt-5">
+              The way we work is
+              <em class="font-display text-gold-600 italic">the promise.</em>
+            </h2>
+            <p class="lead mt-5">
+              Before a plan begins, during every cycle and at each milestone, these commitments shape
+              how we show up for members.
+            </p>
+          </div>
+
+          <div class="mt-8 space-y-4">
+            {
+              values.map((value) => (
+                <div class="reveal rounded-2xl border border-navy-900/10 bg-cream-50/70 p-5" style="--reveal-delay: 80ms">
+                  <div class="flex items-start gap-4">
+                    <span class="grid size-10 shrink-0 place-items-center rounded-full bg-navy-900 text-gold-300">
+                      <Icon name={value.icon} class="size-[18px]" />
+                    </span>
+                    <div>
+                      <h3 class="font-sans text-sm font-bold tracking-[0.1em] text-navy-950 uppercase">
+                        {value.title}
+                      </h3>
+                      <p class="mt-1.5 text-sm leading-relaxed text-navy-800">{value.description}</p>
+                    </div>
+                  </div>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="lg:pt-2">
+          <ul class="divide-y divide-navy-900/[0.08]">
+            {
+              commitments.map((item, index) => (
+                <li class="group reveal flex gap-5 py-7 first:pt-0" style={`--reveal-delay: ${80 + index * 70}ms`}>
+                  <span class="font-display text-2xl leading-none text-gold-500/70 italic">{item.number}</span>
+                  <div class="flex-1">
+                    <div class="flex items-start justify-between gap-4">
+                      <h3 class="font-sans text-base font-bold text-navy-950">{item.title}</h3>
+                      <Icon name="check-circle" class="mt-0.5 size-4 shrink-0 text-gold-600" />
+                    </div>
+                    <p class="mt-2 max-w-lg text-sm leading-7 text-navy-800">{item.description}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ul>
+
+          <div class="reveal mt-6 rounded-2xl border border-gold-200 bg-gold-50/70 p-5">
+            <div class="flex items-start gap-3.5">
+              <span class="grid size-9 shrink-0 place-items-center rounded-full bg-gold-500/15 text-gold-700">
+                <Icon name="info" class="size-4" />
+              </span>
+              <p class="text-xs leading-relaxed text-navy-800">
+                This is a demonstration website. Company history, registrations, offices and plan
+                figures are illustrative sample content and should not be treated as official
+                disclosures.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Stats />
+
+  <CTA
+    title="A conversation is a good place to begin."
+    description="Whether you are exploring your first chit plan or looking for a more thoughtful way to save, our team is happy to walk you through the options."
+  />
+</MainLayout>

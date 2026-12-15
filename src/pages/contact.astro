@@ -1,0 +1,336 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactForm from '../components/ContactForm.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+
+const financialServices = [
+  {
+    icon: 'rupee',
+    title: 'Loans',
+    description: 'Fund a personal goal, a business need or a vehicle purchase.',
+    items: [
+      { label: 'Gold loan', meta: 'Udaan, Super Value and Vyapar Vikas' },
+      { label: 'Business loan', meta: 'VyaparMitra business loans' },
+      {
+        label: 'Home & property loans',
+        meta: 'Home loan, property loan and loan against property',
+      },
+      {
+        label: 'Vehicle loans',
+        meta: 'Two-wheeler — including special schemes for ladies — and used car loans',
+      },
+    ],
+  },
+  {
+    icon: 'chart',
+    title: 'Savings products',
+    description: 'Build a habit of saving towards gold, investments or a shared goal.',
+    items: [
+      { label: 'Muthoot Swarnavarsham', meta: 'Buy gold on easy instalments' },
+      { label: 'eSwarna', meta: 'Invest in digital gold, your savings, your way' },
+      { label: 'Mutual funds', meta: 'A guided route to long-term investing' },
+      { label: 'Chits', meta: 'Community-based savings with scheduled auctions' },
+    ],
+  },
+  {
+    icon: 'refresh',
+    title: 'Other services',
+    description: 'Everyday financial support beyond loans and savings.',
+    items: [
+      {
+        label: 'Money transfer',
+        meta: 'International and domestic transfers via Western Union, Ria, MoneyGram and Transfast',
+      },
+      {
+        label: 'Insurance',
+        meta: 'Health, vehicle, personal accident, home and life cover',
+      },
+      { label: 'Bill payments', meta: 'Bharat BillPay for utilities, telephone and more' },
+      { label: 'Forex services', meta: 'Foreign exchange support for travel and remittances' },
+      { label: 'PAN card services', meta: 'Application assistance for a new or corrected PAN' },
+    ],
+  },
+];
+
+const expectations = [
+  {
+    icon: 'headset',
+    title: 'We listen first',
+    description:
+      'Your message reaches a team that wants to understand the goal behind the question — not rush you into a plan.',
+  },
+  {
+    icon: 'file',
+    title: 'We explain clearly',
+    description:
+      'Expect plain-language answers, documented details and space to ask follow-up questions before any decision.',
+  },
+  {
+    icon: 'compass',
+    title: 'We move at your pace',
+    description:
+      'No pressure and no vague promises. Just a considered conversation about what would work for you.',
+  },
+];
+---
+
+<MainLayout
+  title="Contact Us"
+  description="Contact Meenakshi Groups about chit plans, branch visits or existing member support. Also explore loans, savings products and other financial services available through Muthoot Fincorp."
+>
+  <PageHero
+    eyebrow="Contact us"
+    title="Let’s make the next step"
+    accent="clearer."
+    description="Questions about a plan, a branch visit or an existing account? Share a few details and our team will help you find a straightforward way forward."
+    current="Contact Us"
+  />
+
+  <section class="section-pad relative overflow-hidden bg-white">
+    <div class="absolute top-0 right-0 h-80 w-80 pattern-dots opacity-30" aria-hidden="true"></div>
+    <div class="absolute bottom-0 -left-40 h-96 w-96 rounded-full bg-gold-100/40 blur-3xl" aria-hidden="true"></div>
+
+    <div class="shell relative">
+      <div class="grid items-start gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:gap-16">
+        <div class="lg:sticky lg:top-28">
+          <div class="reveal">
+            <p class="eyebrow">Contact details</p>
+            <h2 class="display-lg mt-5">
+              A real conversation is a
+              <em class="font-display text-gold-600 italic">good place to start.</em>
+            </h2>
+            <p class="lead mt-5">
+              Reach us by phone, email or in person. If you are exploring a chit plan, tell us what
+              you are planning for and we will help you compare the options.
+            </p>
+          </div>
+
+          <div class="mt-8 space-y-3">
+            <a
+              href={`tel:${site.phoneHref}`}
+              class="group reveal flex items-center gap-4 rounded-2xl border border-navy-900/10 bg-cream-50/60 p-4 transition hover:border-gold-400/60 hover:bg-white hover:shadow-md sm:p-5"
+              style="--reveal-delay: 80ms"
+            >
+              <span class="grid size-11 shrink-0 place-items-center rounded-full bg-gold-100 text-gold-700 transition group-hover:bg-gold-500 group-hover:text-color-1">
+                <Icon name="phone" class="size-[19px]" />
+              </span>
+              <span class="min-w-0">
+                <span class="block text-xs font-bold tracking-[0.15em] text-navy-800 uppercase">Call us</span>
+                <span class="mt-1 block text-sm font-bold text-navy-950">{site.phoneDisplay}</span>
+                <span class="mt-0.5 block text-xs text-navy-800">Mon – Sat · 9:30 AM – 6:30 PM</span>
+              </span>
+              <Icon name="arrow-up-right" class="ml-auto size-4 shrink-0 text-navy-900/25 transition group-hover:text-gold-700" />
+            </a>
+
+            <a
+              href={`mailto:${site.email}`}
+              class="group reveal flex items-center gap-4 rounded-2xl border border-navy-900/10 bg-cream-50/60 p-4 transition hover:border-gold-400/60 hover:bg-white hover:shadow-md sm:p-5"
+              style="--reveal-delay: 130ms"
+            >
+              <span class="grid size-11 shrink-0 place-items-center rounded-full bg-gold-100 text-gold-700 transition group-hover:bg-gold-500 group-hover:text-color-1">
+                <Icon name="mail" class="size-[19px]" />
+              </span>
+              <span class="min-w-0">
+                <span class="block text-xs font-bold tracking-[0.15em] text-navy-800 uppercase">Email us</span>
+                <span class="mt-1 block truncate text-sm font-bold text-navy-950">{site.email}</span>
+                <span class="mt-0.5 block text-xs text-navy-800">We aim to respond with care</span>
+              </span>
+              <Icon name="arrow-up-right" class="ml-auto size-4 shrink-0 text-navy-900/25 transition group-hover:text-gold-700" />
+            </a>
+
+            <div class="reveal flex items-start gap-4 rounded-2xl border border-navy-900/10 bg-cream-50/60 p-4 sm:p-5" style="--reveal-delay: 180ms">
+              <span class="grid size-11 shrink-0 place-items-center rounded-full bg-navy-900 text-gold-300">
+                <Icon name="map-pin" class="size-[19px]" />
+              </span>
+              <div>
+                <p class="text-xs font-bold tracking-[0.15em] text-navy-800 uppercase">Head office</p>
+                <p class="mt-1 text-sm font-semibold leading-6 text-navy-950">
+                  {site.address.line1}<br />
+                  {site.address.line2}
+                </p>
+              </div>
+            </div>
+
+            <div class="reveal flex items-center gap-4 rounded-2xl border border-navy-900/10 bg-cream-50/60 p-4 sm:p-5" style="--reveal-delay: 230ms">
+              <span class="grid size-11 shrink-0 place-items-center rounded-full bg-navy-900 text-gold-300">
+                <Icon name="clock" class="size-[19px]" />
+              </span>
+              <div>
+                <p class="text-xs font-bold tracking-[0.15em] text-navy-800 uppercase">Office hours</p>
+                <p class="mt-1 text-sm font-semibold leading-6 text-navy-950">{site.hours}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal mt-4 flex flex-col items-start justify-between gap-3 rounded-2xl border border-gold-200 bg-gold-50/70 px-5 py-4 sm:flex-row sm:items-center" style="--reveal-delay: 260ms">
+            <div class="flex items-center gap-3">
+              <Icon name="building" class="size-4 shrink-0 text-gold-700" />
+              <p class="text-xs text-navy-800">Prefer to meet in person?</p>
+            </div>
+            <a href="/branches" class="text-link shrink-0 text-xs">
+              Find a branch
+              <Icon name="arrow-up-right" />
+            </a>
+          </div>
+        </div>
+
+        <div class="reveal" style="--reveal-delay: 80ms">
+          <ContactForm />
+        </div>
+      </div>
+
+      <p class="mt-8 flex items-start gap-2 text-xs leading-relaxed text-navy-800 lg:ml-[calc(41%+4rem)]">
+        <Icon name="info" class="mt-px size-3.5 shrink-0 text-gold-600" />
+        This is a demonstration website. The enquiry form validates locally without sending or
+        storing any data.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-pad relative overflow-hidden bg-cream-100">
+    <div class="absolute top-10 right-0 h-72 w-72 pattern-dots opacity-30" aria-hidden="true"></div>
+    <div class="shell relative">
+      <div class="reveal">
+        <SectionHeading eyebrow="What to expect" align="center">
+          <Fragment slot="title">
+            Thoughtful answers, without
+            <em class="font-display text-gold-600 italic">the pressure.</em>
+          </Fragment>
+          <p>
+            However you choose to reach out, the experience should feel straightforward and human.
+            Here is what we aim for every time.
+          </p>
+        </SectionHeading>
+      </div>
+
+      <div class="mt-12 grid gap-4 md:grid-cols-3">
+        {
+          expectations.map((item, index) => (
+            <article class="reveal rounded-xl border border-navy-900/[0.08] bg-white p-6 text-center sm:p-8" style={`--reveal-delay: ${80 + index * 70}ms`}>
+              <span class="mx-auto grid size-12 place-items-center rounded-full border border-gold-200 bg-gold-50 text-gold-700">
+                <Icon name={item.icon} class="size-[21px]" />
+              </span>
+              <h3 class="mt-5 font-sans text-sm font-bold text-navy-950">{item.title}</h3>
+              <p class="mx-auto mt-2.5 max-w-xs text-sm leading-relaxed text-navy-800">
+                {item.description}
+              </p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad relative overflow-hidden bg-white">
+    <div class="absolute top-0 right-0 h-80 w-80 pattern-dots opacity-25" aria-hidden="true"></div>
+    <div class="absolute bottom-0 -left-40 h-96 w-96 rounded-full bg-gold-100/40 blur-3xl" aria-hidden="true"></div>
+
+    <div class="shell relative">
+      <div class="reveal">
+        <SectionHeading eyebrow="Financial services" align="center">
+          <Fragment slot="title">
+            More ways to plan, save and
+            <em class="font-display text-gold-600 italic">move forward.</em>
+          </Fragment>
+          <p>
+            Alongside our chit plans, a wider set of financial services is available through Muthoot
+            Fincorp — from gold and business loans to gold savings, insurance and everyday payments.
+          </p>
+        </SectionHeading>
+      </div>
+
+      <div class="mt-12 grid gap-4 lg:grid-cols-3">
+        {
+          financialServices.map((group, index) => (
+            <article
+              class="reveal flex h-full flex-col rounded-xl border border-navy-900/[0.08] bg-white p-6 shadow-sm transition-all duration-500 hover:-translate-y-1 hover:border-gold-400/50 hover:shadow-md sm:p-7"
+              style={`--reveal-delay: ${80 + index * 70}ms`}
+            >
+              <span class="grid size-11 place-items-center rounded-xl border border-gold-200 bg-gold-50 text-gold-700">
+                <Icon name={group.icon} class="size-5" />
+              </span>
+              <h3 class="mt-5 font-sans text-base font-bold text-navy-950">{group.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-navy-800">{group.description}</p>
+
+              <ul class="mt-5 flex-1 space-y-3.5 border-t border-navy-900/[0.07] pt-5">
+                {group.items.map((item) => (
+                  <li class="flex gap-2.5">
+                    <Icon name="check" class="mt-0.5 size-3.5 shrink-0 text-gold-600" strokeWidth={2.2} />
+                    <span>
+                      <span class="block text-sm font-semibold text-navy-950">{item.label}</span>
+                      <span class="mt-0.5 block text-xs leading-relaxed text-navy-800">
+                        {item.meta}
+                      </span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+
+      <div
+        class="reveal mt-6 overflow-hidden rounded-xl brand-gradient p-6 text-white sm:p-8 lg:p-10"
+        style="--reveal-delay: 140ms"
+      >
+        <div class="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-14">
+          <div class="flex gap-4">
+            <span class="grid size-11 shrink-0 place-items-center rounded-full border border-white/12 bg-white/[0.06] text-gold-300">
+              <Icon name="building" class="size-5" />
+            </span>
+            <div>
+              <p class="text-xs font-bold tracking-[0.18em] text-gold-300 uppercase">
+                Muthoot Fincorp Ltd
+              </p>
+              <p class="mt-2 text-sm font-semibold leading-7 text-white/90">
+                #30/113, 1st Floor, Kathriguppe Main Road,<br />
+                Near Sathyanarayana Temple, Arc &amp; ITI Layout Bus Stop,<br />
+                opp. Bank of Baroda, Bengaluru — 560 085
+              </p>
+              <div class="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm text-navy-100">
+                <a href="tel:+918026691050" class="inline-flex items-center gap-2 transition hover:text-gold-300">
+                  <Icon name="phone" class="size-3.5 text-gold-300" />
+                  080-2669 1050
+                </a>
+                <a href="tel:+917593869109" class="inline-flex items-center gap-2 transition hover:text-gold-300">
+                  <Icon name="phone" class="size-3.5 text-gold-300" />
+                  75938 69109
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-white/12 bg-white/[0.055] p-5 backdrop-blur-sm sm:p-6">
+            <p class="text-xs font-bold tracking-[0.18em] text-gold-300 uppercase">
+              For more details, call
+            </p>
+            <a href="tel:+9118001021616" class="mt-2 block font-display text-[clamp(1.6rem,4vw,2rem)] font-semibold text-white transition hover:text-gold-300">
+              1800 102 1616
+            </a>
+            <a
+              href="https://www.muthootfincorp.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-white transition hover:text-gold-300"
+            >
+              muthootfincorp.com
+              <Icon name="external" class="size-3.5" />
+              <span class="sr-only">(opens in a new tab)</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <p class="mt-6 flex items-start gap-2 text-xs leading-relaxed text-navy-800">
+        <Icon name="info" class="mt-px size-3.5 shrink-0 text-gold-600" />
+        Products are offered by Muthoot Pappachan Group companies. Loan eligibility, interest rates,
+        fees, scheme terms and service availability are set by Muthoot Fincorp and are subject to
+        approval and applicable terms. This page is for reference only.
+      </p>
+    </div>
+  </section>
+</MainLayout>

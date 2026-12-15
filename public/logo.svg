@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 352 72" role="img" aria-labelledby="mgLogoTitle">
+  <title id="mgLogoTitle">Meenakshi Groups</title>
+  <defs>
+    <linearGradient id="logoBrand" x1="0" y1="0" x2="72" y2="72" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D63941"/>
+      <stop offset=".45" stop-color="#D63941"/>
+      <stop offset="1" stop-color="#1155CC"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="8" width="56" height="56" rx="12" fill="url(#logoBrand)"/>
+  <rect x="2" y="10" width="52" height="52" rx="10" fill="none" stroke="#FED9D5" stroke-opacity=".45" stroke-width="1.25"/>
+  <path d="M16 47V27l12 9.5L40 27v20" fill="none" stroke="#FDFDFD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M28 15.5 30.7 19.5 28 23.5 25.3 19.5 28 15.5Z" fill="#FED9D5"/>
+  <text x="72" y="37" fill="#1D1D1D" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" letter-spacing="3.2">MEENAKSHI</text>
+  <text x="73" y="55" fill="#D63941" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="5.8">GROUPS</text>
+</svg>

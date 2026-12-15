@@ -1,0 +1,171 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Icon from '../components/Icon.astro';
+import CTA from '../components/CTA.astro';
+import { communityBrands } from '../data/community';
+
+const principles = [
+  {
+    icon: 'eye',
+    title: 'Clear by design',
+    description:
+      'Every venture explains what it offers in plain language, with terms and records that are easy to find and review.',
+  },
+  {
+    icon: 'heart',
+    title: 'People first',
+    description:
+      'Savings, gold and technology all exist to serve real families and businesses — so support stays personal.',
+  },
+  {
+    icon: 'sparkle',
+    title: 'Built for the long term',
+    description:
+      'The group invests in products and platforms meant to stay useful through every stage of a member’s journey.',
+  },
+];
+---
+
+<MainLayout
+  title="Community"
+  description="Explore the Meenakshi Groups community — MyChits, ChitXpert, Suvarna Bhagya, Kuberangold, Meenakshi Plantation, Meenakshi IT Solutions, MGP Gold and Kuberangold Palace."
+>
+  <PageHero
+    eyebrow="Our community"
+    title="One group, many ways to"
+    accent="grow together."
+    description="Meenakshi Groups is a family of ventures connected by a shared belief: financial and everyday services should feel clear, dependable and built around people."
+    current="Community"
+  />
+
+  <section class="section-pad relative overflow-hidden bg-white">
+    <div class="absolute top-0 right-0 h-96 w-96 pattern-dots opacity-25" aria-hidden="true"></div>
+
+    <div class="shell relative">
+      <div class="reveal">
+        <SectionHeading eyebrow="The ecosystem">
+          <Fragment slot="title">
+            Ventures that share a
+            <em class="font-display text-gold-600 italic">common standard.</em>
+          </Fragment>
+          <p>
+            From chit funds and gold savings to software and plantations, each venture has its own
+            focus. What connects them is the same commitment to transparency, service and steady
+            growth.
+          </p>
+        </SectionHeading>
+      </div>
+
+      <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {
+          communityBrands.map((brand, index) => {
+            const Tag = brand.href ? 'a' : 'div';
+            return (
+              <Tag
+                href={brand.href}
+                target={brand.href ? '_blank' : undefined}
+                rel={brand.href ? 'noopener noreferrer' : undefined}
+                class:list={[
+                  'group reveal flex h-full flex-col rounded-xl border border-navy-900/[0.08] bg-white p-6 transition-all duration-500 sm:p-7',
+                  brand.href &&
+                    'hover:-translate-y-1 hover:border-gold-400/50 hover:shadow-md focus-visible:-translate-y-1',
+                ]}
+                style={`--reveal-delay: ${60 + (index % 3) * 60}ms`}
+              >
+                <div class="flex items-start justify-between gap-4">
+                  <span class="grid size-11 place-items-center rounded-xl border border-gold-200 bg-gold-50 text-gold-700 transition-colors duration-500 group-hover:bg-gold-500 group-hover:text-color-1">
+                    <Icon name={brand.icon} class="size-5" />
+                  </span>
+                  <span class="font-sans text-xs font-bold tracking-[0.2em] text-navy-900/30">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                </div>
+
+                <p class="mt-5 text-xs font-bold tracking-[0.18em] text-gold-700 uppercase">
+                  {brand.category}
+                </p>
+                <h2 class="mt-2 font-sans text-base font-bold text-navy-950">{brand.name}</h2>
+                <p class="mt-2 flex-1 text-sm leading-relaxed text-navy-800">
+                  {brand.description}
+                </p>
+
+                <div class="mt-5 flex items-center justify-between gap-3 border-t border-navy-900/[0.07] pt-4">
+                  {brand.href ? (
+                    <>
+                      <span class="text-link text-sm">
+                        Visit website
+                        <Icon name="external" />
+                      </span>
+                      <span class="text-xs font-medium text-navy-800">{brand.domain}</span>
+                      <span class="sr-only">(opens in a new tab)</span>
+                    </>
+                  ) : (
+                    <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-navy-800">
+                      <span class="size-1.5 rounded-full bg-gold-500" aria-hidden="true" />
+                      Group venture
+                    </span>
+                  )}
+                </div>
+              </Tag>
+            );
+          })
+        }
+      </div>
+
+      <p class="mt-7 flex items-center gap-2 text-xs text-navy-800">
+        <Icon name="info" class="size-3.5 shrink-0 text-gold-600" />
+        Venture names and links are provided for reference. Each website has its own terms, plans and
+        policies.
+      </p>
+    </div>
+  </section>
+
+  <section class="relative overflow-hidden brand-gradient py-16 text-white sm:py-20">
+    <div class="absolute inset-0 pattern-grid-light opacity-40" aria-hidden="true"></div>
+    <div class="absolute -top-32 right-[-10%] h-96 w-96 rounded-full bg-gold-500/12 blur-3xl" aria-hidden="true"></div>
+
+    <div class="shell relative">
+      <div class="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-20">
+        <div class="reveal">
+          <p class="eyebrow eyebrow-light">What stays constant</p>
+          <h2 class="display-md mt-5 text-white">
+            Different ventures. One
+            <em class="gold-text-light font-display italic">shared approach.</em>
+          </h2>
+          <p class="mt-4 max-w-lg text-sm leading-7 text-navy-100">
+            The group grows by doing the ordinary things well: explaining clearly, keeping records
+            straight and being available when a question matters.
+          </p>
+        </div>
+
+        <div class="grid gap-3">
+          {
+            principles.map((principle, index) => (
+              <div
+                class="reveal flex gap-4 rounded-xl border border-white/10 bg-white/[0.04] p-5 transition hover:border-gold-400/35 hover:bg-white/[0.07]"
+                style={`--reveal-delay: ${80 + index * 70}ms`}
+              >
+                <span class="grid size-10 shrink-0 place-items-center rounded-full border border-white/12 bg-white/[0.05] text-gold-300">
+                  <Icon name={principle.icon} class="size-4" />
+                </span>
+                <div>
+                  <h3 class="text-sm font-semibold text-white/90">{principle.title}</h3>
+                  <p class="mt-1 text-sm leading-relaxed text-navy-100">
+                    {principle.description}
+                  </p>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTA
+    title="Want to know which venture fits your goal?"
+    description="Tell us what you have in mind — a chit plan, gold savings, jewellery or a technology partnership — and we will point you to the right team."
+  />
+</MainLayout>

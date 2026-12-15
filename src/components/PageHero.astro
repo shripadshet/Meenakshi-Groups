@@ -1,0 +1,57 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  accent?: string;
+  description: string;
+  current: string;
+}
+
+const { eyebrow, title, accent, description, current } = Astro.props;
+---
+
+<section class="relative overflow-hidden brand-gradient text-white">
+  <div class="absolute inset-0 pattern-grid-light opacity-50" aria-hidden="true"></div>
+  <div
+    class="absolute -top-40 right-[-8%] h-[34rem] w-[34rem] rounded-full bg-gold-500/14 blur-3xl"
+    aria-hidden="true"
+  >
+  </div>
+  <div
+    class="absolute -right-24 -bottom-48 h-[26rem] w-[26rem] rounded-full border border-gold-400/15"
+    aria-hidden="true"
+  >
+  </div>
+  <div
+    class="absolute right-10 -bottom-32 h-[18rem] w-[18rem] rounded-full border border-dashed border-gold-400/20"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div class="shell relative pt-8 pb-16 sm:pt-10 sm:pb-20 lg:pb-24">
+    <nav aria-label="Breadcrumb">
+      <ol class="flex flex-wrap items-center gap-2 text-xs font-semibold tracking-[0.03em] text-white">
+        <li>
+          <a href="/" class="inline-flex items-center gap-1.5 transition hover:text-gold-300">
+            Home
+          </a>
+        </li>
+        <li aria-hidden="true" class="text-white/20">/</li>
+        <li class="text-gold-300" aria-current="page">{current}</li>
+      </ol>
+    </nav>
+
+    <div class="mt-10 max-w-3xl hero-rise">
+      <p class="eyebrow eyebrow-light">{eyebrow}</p>
+      <h1 class="display-lg mt-5 text-white">
+        {title}{accent && <em class="gold-text-light font-display italic"> {accent}</em>}
+      </h1>
+      <p class="mt-5 max-w-2xl text-sm leading-7 text-navy-100 sm:text-base sm:leading-[1.8]">
+        {description}
+      </p>
+      <slot />
+    </div>
+  </div>
+
+  <div class="absolute bottom-0 left-0 h-px w-full bg-gradient-to-r from-transparent via-gold-500/40 to-transparent"></div>
+</section>

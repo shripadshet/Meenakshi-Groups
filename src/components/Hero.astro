@@ -1,0 +1,293 @@
+---
+import Icon from './Icon.astro';
+---
+
+<section class="relative overflow-hidden bg-cream-50">
+  <div
+    class="absolute inset-0 pattern-grid opacity-60 [mask-image:radial-gradient(ellipse_at_60%_35%,black,transparent_78%)]"
+    aria-hidden="true"
+  >
+  </div>
+  <div
+    class="absolute -top-40 right-[-12%] h-[42rem] w-[42rem] rounded-full"
+    style="background: radial-gradient(circle at center, color-mix(in srgb, var(--color-accent-red) 14%, transparent), transparent 62%)"
+    aria-hidden="true"
+  >
+  </div>
+  <div
+    class="absolute bottom-[-18rem] left-[-14rem] h-[34rem] w-[34rem] rounded-full border border-navy-200"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div class="shell relative pt-14 pb-24 sm:pt-20 sm:pb-28 lg:pt-24 lg:pb-32">
+    <div class="grid items-center gap-20 lg:grid-cols-[1.02fr_0.98fr] lg:gap-14 xl:gap-20">
+      <div class="max-w-[36rem]">
+        <p class="eyebrow hero-rise" style="--rise-delay: 60ms">Chit funds, thoughtfully done</p>
+
+        <h1 class="display-xl mt-6 hero-rise" style="--rise-delay: 140ms">
+          Building Financial <span class="relative inline-block text-gold-600">Trust,</span>
+          <em class="gold-text font-display italic">Together.</em>
+        </h1>
+
+        <p class="lead mt-6 max-w-[33rem] hero-rise" style="--rise-delay: 230ms">
+          Meenakshi Groups brings people together around shared financial goals — through
+          thoughtfully structured chit plans, transparent terms and guidance that puts members first.
+        </p>
+
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center hero-rise" style="--rise-delay: 320ms">
+          <a href="/chit-plans" class="btn btn-gold group">
+            Explore Chit Plans
+            <Icon name="arrow-right" class="transition-transform duration-300 group-hover:translate-x-0.5" />
+          </a>
+          <a href="/contact" class="btn btn-outline">
+            Contact Us
+            <Icon name="arrow-up-right" class="text-gold-600" />
+          </a>
+        </div>
+
+        <ul
+          class="mt-10 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-navy-900/10 pt-6 text-sm font-medium text-navy-800 hero-rise"
+          style="--rise-delay: 410ms"
+        >
+          <li class="flex items-center gap-2 whitespace-nowrap">
+            <span class="grid size-5 place-items-center rounded-full bg-gold-500/12 text-gold-700">
+              <Icon name="check" class="size-3" strokeWidth={2.2} />
+            </span>
+            Clear, documented terms
+          </li>
+          <li class="flex items-center gap-2 whitespace-nowrap">
+            <span class="grid size-5 place-items-center rounded-full bg-gold-500/12 text-gold-700">
+              <Icon name="check" class="size-3" strokeWidth={2.2} />
+            </span>
+            Flexible cycles
+          </li>
+          <li class="flex items-center gap-2 whitespace-nowrap">
+            <span class="grid size-5 place-items-center rounded-full bg-gold-500/12 text-gold-700">
+              <Icon name="check" class="size-3" strokeWidth={2.2} />
+            </span>
+            Member-first guidance
+          </li>
+        </ul>
+      </div>
+
+      <div class="relative mx-auto w-full max-w-[34rem] px-2 pb-10 sm:px-6 lg:px-0">
+        <div
+          class="absolute top-8 right-0 h-56 w-56 rounded-full border border-gold-500/25 sm:h-72 sm:w-72"
+          aria-hidden="true"
+        >
+        </div>
+        <div
+          class="absolute top-14 right-6 h-44 w-44 rounded-full border border-dashed border-gold-500/30 sm:h-56 sm:w-56"
+          aria-hidden="true"
+        >
+        </div>
+        <div class="absolute top-10 left-0 hidden pattern-dots opacity-60 sm:block sm:h-32 sm:w-32" aria-hidden="true"></div>
+
+        <div
+          class="hero-rise relative rounded-xl border border-navy-900/10 bg-white/75 p-2.5 shadow-card backdrop-blur-sm"
+          style="--rise-delay: 300ms"
+        >
+          <div class="relative overflow-hidden rounded-xl brand-gradient p-6 text-white sm:p-7">
+            <div
+              class="absolute -top-24 -right-20 h-56 w-56 rounded-full bg-gold-300/15 blur-3xl"
+              aria-hidden="true"
+            >
+            </div>
+            <div class="absolute inset-0 pattern-grid-light opacity-40" aria-hidden="true"></div>
+
+            <div class="relative">
+              <div class="flex items-start justify-between gap-4">
+                <div class="flex items-center gap-3">
+                  <span class="grid size-9 place-items-center rounded-xl border border-gold-500/40 bg-white/[0.06]">
+                    <svg viewBox="0 0 64 64" class="size-6" aria-hidden="true">
+                      <path
+                        d="M17 46V21l15 11.5L47 21v25"
+                        fill="none"
+                        stroke="var(--color-color-11)"
+                        stroke-width="4"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path d="M32 8.5 35.2 13 32 17.5 28.8 13 32 8.5Z" fill="var(--color-color-11)" />
+                    </svg>
+                  </span>
+                  <div>
+                    <p class="text-xs font-bold tracking-[0.22em] text-gold-300/80 uppercase">
+                      Plan snapshot
+                    </p>
+                    <p class="mt-1 text-sm font-semibold text-white/90">Chit Wealth · ₹25 Lakh scheme</p>
+                  </div>
+                </div>
+                <span class="rounded-full border border-white/15 bg-white/[0.06] px-2.5 py-1 text-xs font-semibold tracking-[0.08em] text-white uppercase">
+                  Scheme summary
+                </span>
+              </div>
+
+              <div class="mt-8">
+                <p class="text-xs font-semibold tracking-[0.18em] text-white uppercase">Scheme value</p>
+                <p class="mt-2 font-display text-[2.4rem] leading-none tracking-[-0.02em] sm:text-[3rem]">
+                  ₹25,00,000
+                </p>
+                <p class="mt-2 text-xs text-white">₹1,00,000 a month · 25 members.</p>
+              </div>
+
+              <div class="relative mt-7" aria-hidden="true">
+                <div class="flex items-center justify-between text-xs font-semibold tracking-[0.12em] text-white uppercase">
+                  <span>Start</span>
+                  <span class="text-gold-300/75">Goal in view</span>
+                  <span>Cycle end</span>
+                </div>
+                <svg viewBox="0 0 400 118" class="mt-3 h-auto w-full" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="heroChartFill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="var(--color-color-8)" stop-opacity="0.32" />
+                      <stop offset="100%" stop-color="var(--color-color-8)" stop-opacity="0" />
+                    </linearGradient>
+                    <linearGradient id="heroChartLine" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="var(--color-color-8)" />
+                      <stop offset="55%" stop-color="var(--color-color-9)" />
+                      <stop offset="100%" stop-color="var(--color-color-11)" />
+                    </linearGradient>
+                  </defs>
+                  <g stroke="var(--color-color-11)" stroke-opacity="0.07" stroke-dasharray="2 6">
+                    <line x1="0" y1="26" x2="400" y2="26" />
+                    <line x1="0" y1="62" x2="400" y2="62" />
+                    <line x1="0" y1="98" x2="400" y2="98" />
+                  </g>
+                  <path
+                    d="M0 94c34-4 48-18 82-14 38 4 52-24 88-18 36 6 46-18 84-14 38 4 52-22 88-24 20-1 38 3 58 1v93H0Z"
+                    fill="url(#heroChartFill)"
+                  />
+                  <path
+                    d="M0 94c34-4 48-18 82-14 38 4 52-24 88-18 36 6 46-18 84-14 38 4 52-22 88-24 20-1 38 3 58 1"
+                    fill="none"
+                    stroke="url(#heroChartLine)"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                  />
+                  <circle cx="400" cy="25" r="5" fill="var(--color-color-8)" stroke="var(--color-color-3)" stroke-width="3" />
+                </svg>
+              </div>
+
+              <div class="mt-6 grid grid-cols-3 gap-2 border-t border-white/10 pt-5">
+                <div>
+                  <p class="text-xs font-semibold tracking-[0.14em] text-white uppercase">Tenure</p>
+                  <p class="mt-1.5 text-sm font-semibold text-white/90">14 months</p>
+                </div>
+                <div class="border-l border-white/10 pl-4">
+                  <p class="text-xs font-semibold tracking-[0.14em] text-white uppercase">Monthly</p>
+                  <p class="mt-1.5 text-sm font-semibold text-white/90">₹6,000</p>
+                </div>
+                <div class="border-l border-white/10 pl-4">
+                  <p class="text-xs font-semibold tracking-[0.14em] text-white uppercase">Members</p>
+                  <p class="mt-1.5 text-sm font-semibold text-white/90">50</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="animate-float absolute -top-9 left-2 z-20 hidden w-[12.5rem] items-center gap-3 rounded-2xl border border-navy-900/10 bg-white p-3.5 shadow-card sm:-top-14 sm:left-6 sm:flex sm:w-[13.5rem] lg:-left-2"
+        >
+          <span class="grid size-9 shrink-0 place-items-center rounded-full bg-gold-100 text-gold-700">
+            <Icon name="shield" class="size-[18px]" />
+          </span>
+          <div>
+            <p class="text-sm font-bold text-navy-950">Transparent by design</p>
+            <p class="mt-0.5 text-xs leading-snug text-navy-800">Clear terms at every step.</p>
+          </div>
+        </div>
+
+        <div
+          class="animate-float-slow absolute right-1 -bottom-8 z-20 flex w-[13.5rem] items-center gap-3 rounded-2xl border border-navy-900/10 bg-white p-3.5 shadow-card sm:-right-4 sm:-bottom-16 sm:w-[14.5rem]"
+        >
+          <span class="grid size-9 shrink-0 place-items-center rounded-full bg-navy-900 text-gold-300">
+            <Icon name="users" class="size-[18px]" />
+          </span>
+          <div>
+            <p class="text-sm font-bold text-navy-950">Community first</p>
+            <p class="mt-0.5 text-xs leading-snug text-navy-800">Plans shaped around people.</p>
+          </div>
+        </div>
+
+        <div
+          class="absolute -top-14 right-0 z-20 hidden size-[5.8rem] place-items-center rounded-full bg-gold-300 text-color-1 shadow-card sm:grid lg:-right-4"
+          aria-hidden="true"
+        >
+          <svg viewBox="0 0 120 120" class="spin-slow absolute inset-0 size-full">
+            <defs>
+              <path id="sealText" d="M60,60 m-42,0 a42,42 0 1,1 84,0 a42,42 0 1,1 -84,0" />
+            </defs>
+            <text
+              fill="currentColor"
+              font-family="Inter, Arial, sans-serif"
+              font-size="8.6"
+              font-weight="700"
+              letter-spacing="2.6"
+            >
+              <textPath href="#sealText">TRUST · CLARITY · TOGETHER ·</textPath>
+            </text>
+          </svg>
+          <svg viewBox="0 0 64 64" class="size-9">
+            <path
+              d="M17 46V21l15 11.5L47 21v25"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path d="M32 8.5 35.2 13 32 17.5 28.8 13 32 8.5Z" fill="currentColor" />
+          </svg>
+        </div>
+
+        <p class="sr-only">
+          Illustration of a plan dashboard showing the Chit Wealth scheme — a ₹25,00,000 scheme
+          value with a ₹1,00,000 monthly installment across 25 members.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="relative border-t border-navy-900/[0.07] bg-white/60">
+    <div class="shell grid grid-cols-2 gap-x-5 gap-y-4 py-5 text-xs font-semibold tracking-[0.14em] text-navy-800 uppercase sm:flex sm:flex-wrap sm:items-center sm:justify-between sm:text-xs sm:tracking-[0.16em]">
+      <span class="flex items-center gap-2.5">
+        <Icon name="shield" class="size-4 shrink-0 text-gold-600" />
+        Clarity in every conversation
+      </span>
+      <span class="flex items-center gap-2.5">
+        <Icon name="users" class="size-4 shrink-0 text-gold-600" />
+        Community at the core
+      </span>
+      <span class="flex items-center gap-2.5">
+        <Icon name="file" class="size-4 shrink-0 text-gold-600" />
+        Documented at every step
+      </span>
+      <span class="flex items-center gap-2.5">
+        <Icon name="headset" class="size-4 shrink-0 text-gold-600" />
+        Human support, when you need it
+      </span>
+    </div>
+  </div>
+</section>
+
+<style>
+  .spin-slow {
+    animation: spin-slow 26s linear infinite;
+    transform-origin: center;
+  }
+
+  @keyframes spin-slow {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .spin-slow {
+      animation: none;
+    }
+  }
+</style>

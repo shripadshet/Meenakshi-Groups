@@ -1,0 +1,22 @@
+{
+  "name": "meenakshi-groups",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Premium corporate website for Meenakshi Groups — chit fund and financial services.",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^5.18.2",
+    "tailwindcss": "^4.3.5"
+  },
+  "overrides": {
+    "rollup": "npm:@rollup/wasm-node@4.71.0"
+  }
+}

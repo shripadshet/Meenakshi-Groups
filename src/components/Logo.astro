@@ -1,0 +1,39 @@
+---
+interface Props {
+  theme?: 'light' | 'dark';
+  class?: string;
+}
+
+const { theme = 'dark', class: className = '' } = Astro.props;
+const isLight = theme === 'light';
+---
+
+<span class={`inline-flex items-center gap-3 ${className}`}>
+  <span class="relative grid size-11 shrink-0 place-items-center overflow-hidden rounded-lg brand-gradient shadow-sm ring-1 ring-inset ring-white/20 sm:size-12">
+    <svg viewBox="0 0 64 64" class="size-full" aria-hidden="true">
+      <path
+        d="M17 46V21l15 11.5L47 21v25"
+        fill="none"
+        stroke="var(--color-color-11)"
+        stroke-width="3.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path d="M32 8.5 35.2 13 32 17.5 28.8 13 32 8.5Z" fill="var(--color-color-11)" />
+      <circle cx="17" cy="46" r="2.2" fill="var(--color-color-8)" />
+      <circle cx="47" cy="46" r="2.2" fill="var(--color-color-8)" />
+    </svg>
+  </span>
+  <span class="flex flex-col justify-center leading-none">
+    <span
+      class={`font-sans text-[0.86rem] font-bold tracking-[0.17em] sm:text-[0.95rem] ${isLight ? 'text-white' : 'text-navy-950'}`}
+    >
+      MEENAKSHI
+    </span>
+    <span
+      class={`mt-1.5 font-sans text-xs font-bold tracking-[0.3em] ${isLight ? 'text-gold-300' : 'text-gold-600'}`}
+    >
+      GROUPS
+    </span>
+  </span>
+</span>

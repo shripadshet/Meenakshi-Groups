@@ -1,0 +1,628 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   redBus design system — token layer
+   Every visual value in the site resolves to a token declared here.
+   Palette primitives come from the extracted redBus palette; legacy scale
+   names (navy / gold / cream) are retained as semantic aliases so existing
+   markup keeps working while rendering in redBus colours.
+   ========================================================================== */
+
+@theme {
+  /* ---- Font families ---------------------------------------------------- */
+  --font-sans: "Inter", Arial, sans-serif;
+  --font-display: "Inter", Arial, sans-serif;
+  --font-serif: "Inter", Arial, sans-serif;
+
+  /* ---- Palette primitives ---------------------------------------------- */
+  --color-color-1: #1d1d1d;
+  --color-color-2: #1814db;
+  --color-color-3: #0000ee;
+  --color-color-4: #1155cc;
+  --color-color-5: #007b28;
+  --color-color-6: #d63941;
+  --color-color-7: #b0b0b0;
+  --color-color-8: #fed9d5;
+  --color-color-9: #fde6e5;
+  --color-color-10: #f2f2f8;
+  --color-color-11: #fdfdfd;
+
+  /* Extended aliases keep the existing utility names on-palette. */
+  --color-color-12: #d63941;
+  --color-color-13: #fed9d5;
+  --color-color-14: #fde6e5;
+  --color-color-15: #fdfdfd;
+  --color-color-16: #b0b0b0;
+  --color-color-17: #fde6e5;
+  --color-color-18: #f2f2f8;
+  --color-color-19: #fed9d5;
+  --color-color-20: #f2f2f8;
+
+  --color-white: #fdfdfd;
+  --color-black: #1d1d1d;
+
+  /* ---- Semantic tokens -------------------------------------------------- */
+  --color-text-primary: #1d1d1d;
+  --color-text-heading: #1d1d1d;
+  --color-text-secondary: #1d1d1d;
+  --color-text-muted: #b0b0b0;
+  --color-text-inverse: #fdfdfd;
+  --color-accent-blue: #1155cc;
+  --color-accent-blue-bright: #0000ee;
+  --color-accent-cyan: #1155cc;
+  --color-accent-purple: #1814db;
+  --color-accent-orange: #d63941;
+  --color-accent-amber: #fed9d5;
+  --color-accent-yellow: #fed9d5;
+  --color-accent-green: #007b28;
+  --color-accent-red: #d63941;
+  --color-surface: #f2f2f8;
+  --color-surface-lavender: #fde6e5;
+  --color-surface-blue: #fed9d5;
+  --color-surface-raised: #fdfdfd;
+  --color-border: #b0b0b0;
+  --color-border-strong: #fed9d5;
+
+  /* ---- Legacy scale aliases (navy → redBus neutrals and blues) ---------- */
+  --color-navy-50: #fdfdfd;
+  --color-navy-100: #f2f2f8;
+  --color-navy-200: #fed9d5;
+  --color-navy-300: #b0b0b0;
+  --color-navy-400: #1155cc;
+  --color-navy-500: #1155cc;
+  --color-navy-600: #0000ee;
+  --color-navy-700: #1155cc;
+  --color-navy-800: #1d1d1d;
+  --color-navy-900: #1d1d1d;
+  --color-navy-950: #1d1d1d;
+
+  /* ---- Legacy scale aliases (gold → redBus accent set) ------------------ */
+  --color-gold-50: #fde6e5;
+  --color-gold-100: #fed9d5;
+  --color-gold-200: #fed9d5;
+  --color-gold-300: #fed9d5;
+  --color-gold-400: #fed9d5;
+  --color-gold-500: #d63941;
+  --color-gold-600: #d63941;
+  --color-gold-700: #1155cc;
+  --color-gold-800: #0000ee;
+  --color-gold-900: #1d1d1d;
+
+  /* ---- Legacy scale aliases (cream → redBus surfaces) ------------------- */
+  --color-cream-50: #fdfdfd;
+  --color-cream-100: #f2f2f8;
+  --color-cream-200: #fde6e5;
+  --color-cream-300: #b0b0b0;
+
+  --color-ink: #1d1d1d;
+
+  /* ---- Radii (pinned set) ---------------------------------------------- */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 16px;
+  --radius-3xl: 20px;
+  --radius-4xl: 20px;
+
+  /* ---- Elevation -------------------------------------------------------- */
+  --shadow-2xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-sm: 0 2px 4px 0 rgba(0, 0, 0, 0.08), 0 4px 8px 0 rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 2px 4px 0 rgba(0, 0, 0, 0.08), 0 4px 8px 0 rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 2px 4px 0 rgba(0, 0, 0, 0.08), 0 4px 8px 0 rgba(0, 0, 0, 0.08);
+  --shadow-xl: 0 2px 4px 0 rgba(0, 0, 0, 0.08), 0 4px 8px 0 rgba(0, 0, 0, 0.08);
+  --shadow-2xl: 0 2px 4px 0 rgba(0, 0, 0, 0.08), 0 4px 8px 0 rgba(0, 0, 0, 0.08);
+  --shadow-soft: 0 2px 4px 0 rgba(0, 0, 0, 0.08), 0 4px 8px 0 rgba(0, 0, 0, 0.08);
+  --shadow-card: 0 2px 4px 0 rgba(0, 0, 0, 0.08), 0 4px 8px 0 rgba(0, 0, 0, 0.08);
+  --shadow-float: 0 2px 4px 0 rgba(0, 0, 0, 0.08), 0 4px 8px 0 rgba(0, 0, 0, 0.08);
+
+  /* ---- Motion ----------------------------------------------------------- */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-surface font-sans text-color-1 antialiased;
+    background-color: var(--color-surface);
+    color: var(--color-text-primary);
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+    font-weight: 600;
+    color: var(--color-text-heading);
+    text-wrap: balance;
+    letter-spacing: -0.015em;
+  }
+
+  h1 em,
+  h2 em,
+  h3 em,
+  .display-xl em,
+  .display-lg em,
+  .display-md em {
+    font-family: var(--font-sans);
+    font-style: italic;
+    font-weight: 700;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-color-8);
+    color: var(--color-color-1);
+  }
+
+  :where(a, button, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-accent-cyan);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+
+  [id] {
+    scroll-margin-top: 6.5rem;
+  }
+
+  img,
+  svg {
+    display: block;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-[1264px] px-5 sm:px-8 lg:px-12;
+  }
+
+  .section-pad {
+    @apply py-20 sm:py-24 lg:py-28;
+  }
+
+  /* ---- Brand surfaces ---------------------------------------------------- */
+  .brand-gradient {
+    background-image: linear-gradient(
+      118deg,
+      var(--color-color-6) 0%,
+      var(--color-color-6) 42%,
+      var(--color-color-1) 100%
+    );
+  }
+
+  .brand-gradient-soft {
+    background-image: linear-gradient(
+      135deg,
+      var(--color-color-8) 0%,
+      var(--color-color-9) 100%
+    );
+  }
+
+  /* ---- Eyebrow ----------------------------------------------------------- */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-[13px] font-semibold tracking-[0.01em];
+    color: var(--color-accent-blue);
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: var(--radius-sm);
+    background: var(--color-accent-orange);
+  }
+
+  .eyebrow-light {
+    color: var(--color-color-15);
+  }
+
+  .eyebrow-light::before {
+    background: var(--color-accent-yellow);
+  }
+
+  .eyebrow-center::after {
+    display: none;
+  }
+
+  /* ---- Display type ------------------------------------------------------ */
+  .display-xl {
+    @apply font-display text-[clamp(2.25rem,4.6vw,3rem)] leading-[1.12] tracking-[-0.02em];
+    color: var(--color-text-heading);
+    font-weight: 700;
+  }
+
+  .display-lg {
+    @apply font-display text-[clamp(1.75rem,3.4vw,2.5rem)] leading-[1.2] tracking-[-0.015em];
+    color: var(--color-text-heading);
+    font-weight: 700;
+  }
+
+  .display-md {
+    @apply font-display text-[clamp(1.5rem,2.4vw,1.75rem)] leading-[1.25] tracking-[-0.01em];
+    color: var(--color-text-heading);
+    font-weight: 700;
+  }
+
+  .lead {
+    @apply text-[16px] leading-6 sm:text-[18px] sm:leading-7;
+    color: var(--color-text-primary);
+  }
+
+  /* ---- Buttons ----------------------------------------------------------- */
+  .btn {
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-md px-5 py-3 text-sm font-semibold leading-none transition-all duration-200;
+    transition-timing-function: var(--ease-standard);
+    border: 1px solid transparent;
+  }
+
+  .btn svg {
+    @apply size-4 shrink-0;
+  }
+
+  /* Primary — redBus red */
+  .btn-gold {
+    background: var(--color-accent-red);
+    color: var(--color-color-11);
+    border-color: var(--color-accent-red);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .btn-gold:hover {
+    background: var(--color-accent-blue);
+    border-color: var(--color-accent-blue);
+    color: var(--color-color-11);
+  }
+
+  .btn-gold:active {
+    background: var(--color-color-3);
+    border-color: var(--color-color-3);
+    box-shadow: none;
+    transform: translateY(1px);
+  }
+
+  /* Secondary brand — redBus blue */
+  .btn-navy {
+    background: var(--color-accent-blue);
+    color: var(--color-color-11);
+    border-color: var(--color-accent-blue);
+  }
+
+  .btn-navy:hover {
+    background: var(--color-color-3);
+    border-color: var(--color-color-3);
+    color: var(--color-color-11);
+  }
+
+  .btn-navy:active {
+    transform: translateY(1px);
+  }
+
+  .btn-outline {
+    background: var(--color-surface-raised);
+    border-color: var(--color-border);
+    color: var(--color-accent-blue);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--color-accent-blue-bright);
+    background: var(--color-surface-blue);
+    color: var(--color-accent-blue-bright);
+  }
+
+  .btn-outline:active {
+    background: var(--color-color-9);
+  }
+
+  .btn-ghost-light {
+    background: color-mix(in srgb, var(--color-color-11) 4%, transparent);
+    border-color: color-mix(in srgb, var(--color-color-11) 24%, transparent);
+    color: var(--color-color-11);
+  }
+
+  .btn-ghost-light:hover {
+    background: color-mix(in srgb, var(--color-color-11) 12%, transparent);
+    border-color: color-mix(in srgb, var(--color-color-11) 44%, transparent);
+    color: var(--color-color-11);
+  }
+
+  /* High-contrast action on brand gradients */
+  .btn-sun {
+    background: var(--color-accent-yellow);
+    border-color: var(--color-accent-yellow);
+    color: var(--color-color-1);
+  }
+
+  .btn-sun:hover {
+    background: var(--color-color-11);
+    border-color: var(--color-color-11);
+    color: var(--color-color-1);
+  }
+
+  .btn-sun:active {
+    background: var(--color-color-8);
+    border-color: var(--color-color-8);
+    transform: translateY(1px);
+  }
+
+  .btn:disabled,
+  .btn[aria-disabled="true"] {
+    background: var(--color-color-18);
+    border-color: var(--color-color-18);
+    color: var(--color-color-7);
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+  }
+
+  /* ---- Text link --------------------------------------------------------- */
+  .text-link {
+    @apply inline-flex items-center gap-1.5 text-sm font-semibold transition-colors duration-200;
+    color: var(--color-accent-blue);
+  }
+
+  .text-link svg {
+    @apply size-4 transition-transform duration-200;
+  }
+
+  .text-link:hover {
+    color: var(--color-color-2);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .text-link:hover svg {
+    transform: translate(2px, -2px);
+  }
+
+  /* ---- Card -------------------------------------------------------------- */
+  .card {
+    @apply rounded-xl border bg-white;
+    border-color: var(--color-border);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* ---- Decorative patterns ---------------------------------------------- */
+  .pattern-grid {
+    background-image:
+      linear-gradient(to right, color-mix(in srgb, var(--color-color-4) 6%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--color-color-4) 6%, transparent) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .pattern-grid-light {
+    background-image:
+      linear-gradient(to right, color-mix(in srgb, var(--color-color-11) 7%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--color-color-11) 7%, transparent) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .pattern-dots {
+    background-image: radial-gradient(
+      color-mix(in srgb, var(--color-color-4) 35%, transparent) 1px,
+      transparent 1px
+    );
+    background-size: 22px 22px;
+  }
+
+  .gold-text {
+    background: linear-gradient(
+      100deg,
+      var(--color-color-6) 0%,
+      var(--color-color-4) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .gold-text-light {
+    background: linear-gradient(
+      100deg,
+      var(--color-color-8) 0%,
+      var(--color-color-11) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* ---- Forms ------------------------------------------------------------- */
+  .form-label {
+    @apply mb-2 block text-sm font-semibold;
+    color: var(--color-text-heading);
+  }
+
+  .form-input {
+    @apply w-full rounded-md border px-4 py-3 text-[16px] transition duration-200;
+    border-color: var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text-primary);
+  }
+
+  .form-input::placeholder {
+    color: color-mix(in srgb, var(--color-text-primary) 45%, transparent);
+  }
+
+  .form-input:hover {
+    border-color: var(--color-accent-blue);
+  }
+
+  .form-input:focus {
+    border-color: var(--color-accent-blue-bright);
+    background: var(--color-surface-raised);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent-blue-bright) 18%, transparent);
+    outline: none;
+  }
+
+  .form-input[aria-invalid="true"] {
+    border-color: var(--color-accent-red);
+    background: color-mix(in srgb, var(--color-accent-red) 3%, transparent);
+  }
+
+  .form-input[aria-invalid="true"]:focus {
+    border-color: var(--color-accent-red);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent-red) 14%, transparent);
+  }
+
+  .form-error {
+    @apply mt-1.5 hidden items-center gap-1.5 text-xs font-medium;
+    color: var(--color-accent-red);
+  }
+
+  .form-error.is-visible {
+    @apply flex;
+  }
+
+  /* ---- Motion ------------------------------------------------------------ */
+  .reveal {
+    opacity: 0;
+    transform: translateY(26px);
+    transition:
+      opacity 0.7s var(--ease-out-soft),
+      transform 0.7s var(--ease-out-soft);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    will-change: auto;
+  }
+
+  .hero-rise {
+    animation: rise-in 0.8s var(--ease-out-soft) both;
+    animation-delay: var(--rise-delay, 0ms);
+  }
+
+  .animate-float {
+    animation: float-y 7s ease-in-out infinite;
+  }
+
+  .animate-float-slow {
+    animation: float-y 9s ease-in-out infinite;
+    animation-delay: -2.5s;
+  }
+
+  /* ---- Dialog ------------------------------------------------------------ */
+  .plan-dialog {
+    width: calc(100% - 2rem);
+    max-width: 40rem;
+    max-height: calc(100dvh - 2rem);
+    margin: auto;
+    overflow-y: auto;
+    border: 0;
+    border-radius: var(--radius-xl);
+    padding: 0;
+    background: transparent;
+    color: var(--color-color-1);
+    overscroll-behavior: contain;
+  }
+
+  .plan-dialog::backdrop {
+    background: color-mix(in srgb, var(--color-color-1) 55%, transparent);
+    backdrop-filter: blur(4px);
+  }
+
+  .plan-dialog[open] {
+    animation: dialog-in 0.3s var(--ease-out-soft) both;
+  }
+
+  body:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  .skip-link {
+    @apply fixed top-3 left-3 z-[100] -translate-y-24 rounded-md px-5 py-3 text-sm font-semibold text-white transition-transform duration-200;
+    background: var(--color-accent-red);
+  }
+
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee-scroll 38s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .marquee-track {
+    animation: none;
+  }
+}
