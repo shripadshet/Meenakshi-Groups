@@ -6,12 +6,16 @@ A premium, responsive frontend website for a fictional chit fund and financial s
 
 ## Commands
 
+> Requires **Node.js 22.23.4 or newer** (Astro 7).
+
 | Command           | Action                                       |
 | ----------------- | -------------------------------------------- |
 | `npm install`     | Install dependencies                         |
 | `npm run dev`     | Start the development server at `localhost:4321` |
 | `npm run build`   | Build the production site to `./dist/`        |
 | `npm run preview` | Preview the production build locally          |
+
+`vendor/` contains the WebAssembly (WASI) builds of Astro's native compiler and Markdown processor. Astro uses them automatically as a fallback when its native binaries cannot load (for example, when blocked by a Windows Application Control policy), so no extra configuration is needed.
 
 ## Pages
 

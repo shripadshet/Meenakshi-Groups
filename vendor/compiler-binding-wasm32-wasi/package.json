@@ -1,0 +1,44 @@
+{
+  "name": "@astrojs/compiler-binding-wasm32-wasi",
+  "version": "0.6.0",
+  "main": "astro.wasi.cjs",
+  "files": [
+    "astro.wasm32-wasi.wasm",
+    "astro.wasi.cjs",
+    "astro.wasi.d.cts",
+    "astro.wasi-browser.js",
+    "wasi-worker.mjs",
+    "wasi-worker-browser.mjs"
+  ],
+  "description": "Astro Compiler",
+  "keywords": [
+    "astro",
+    "compiler",
+    "javascript",
+    "typescript"
+  ],
+  "author": "Astro contributors",
+  "homepage": "https://astro.build",
+  "license": "MIT",
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=23.5.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/withastro/compiler-rs.git",
+    "directory": "crates/astro_napi"
+  },
+  "bugs": "https://github.com/withastro/compiler/issues",
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
+  },
+  "types": "astro.wasi.d.cts",
+  "browser": "astro.wasi-browser.js",
+  "type": "module",
+  "dependencies": {
+    "@napi-rs/wasm-runtime": "~1.3.0",
+    "@emnapi/core": "2.0.0-beta.3",
+    "@emnapi/runtime": "2.0.0-beta.3"
+  }
+}
