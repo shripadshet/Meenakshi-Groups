@@ -4,6 +4,10 @@ import tailwindcss from '@tailwindcss/vite';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://www.meenakshigroups.com',
+  redirects: {
+    '/chit-plans': '/businesses#chit-funds',
+    '/branches': '/contact',
+  },
   vite: {
     plugins: [tailwindcss()],
   },

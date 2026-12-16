@@ -1,121 +1,121 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   redBus design system — token layer
-   Every visual value in the site resolves to a token declared here.
-   Palette primitives come from the extracted redBus palette; legacy scale
-   names (navy / gold / cream) are retained as semantic aliases so existing
-   markup keeps working while rendering in redBus colours.
+   Meenakshi Groups inspired design system — token layer
+   Deep indigo, golden-yellow accent, flat square surfaces, Poppins light
+   headings. Legacy scale names (navy / gold / cream) are retained as semantic
+   aliases so existing markup keeps working while rendering in the new palette.
    ========================================================================== */
 
 @theme {
   /* ---- Font families ---------------------------------------------------- */
-  --font-sans: "Inter", Arial, sans-serif;
-  --font-display: "Inter", Arial, sans-serif;
-  --font-serif: "Inter", Arial, sans-serif;
+  --font-sans: "Poppins", Arial, sans-serif;
+  --font-display: "Poppins", Arial, sans-serif;
+  --font-serif: "Poppins", Arial, sans-serif;
 
   /* ---- Palette primitives ---------------------------------------------- */
   --color-color-1: #1d1d1d;
-  --color-color-2: #1814db;
-  --color-color-3: #0000ee;
-  --color-color-4: #1155cc;
-  --color-color-5: #007b28;
-  --color-color-6: #d63941;
-  --color-color-7: #b0b0b0;
-  --color-color-8: #fed9d5;
-  --color-color-9: #fde6e5;
-  --color-color-10: #f2f2f8;
-  --color-color-11: #fdfdfd;
+  --color-color-2: #343697;
+  --color-color-3: #343697;
+  --color-color-4: #a86f08;
+  --color-color-5: #1f7a3f;
+  --color-color-6: #feb900;
+  --color-color-7: #9096a0;
+  --color-color-8: #ffd565;
+  --color-color-9: #ffe6ad;
+  --color-color-10: #f5f6f7;
+  --color-color-11: #ffffff;
 
-  /* Extended aliases keep the existing utility names on-palette. */
-  --color-color-12: #d63941;
-  --color-color-13: #fed9d5;
-  --color-color-14: #fde6e5;
-  --color-color-15: #fdfdfd;
-  --color-color-16: #b0b0b0;
-  --color-color-17: #fde6e5;
-  --color-color-18: #f2f2f8;
-  --color-color-19: #fed9d5;
-  --color-color-20: #f2f2f8;
+  /* Extended aliases keep legacy utility names on-palette. */
+  --color-color-12: #e2a330;
+  --color-color-13: #ffd565;
+  --color-color-14: #ffe6ad;
+  --color-color-15: #ffffff;
+  --color-color-16: #9096a0;
+  --color-color-17: #ffe6ad;
+  --color-color-18: #eef0f4;
+  --color-color-19: #ffd565;
+  --color-color-20: #f5f6f7;
 
-  --color-white: #fdfdfd;
-  --color-black: #1d1d1d;
+  --color-white: #ffffff;
+  --color-black: #111111;
 
   /* ---- Semantic tokens -------------------------------------------------- */
-  --color-text-primary: #1d1d1d;
-  --color-text-heading: #1d1d1d;
-  --color-text-secondary: #1d1d1d;
-  --color-text-muted: #b0b0b0;
-  --color-text-inverse: #fdfdfd;
-  --color-accent-blue: #1155cc;
-  --color-accent-blue-bright: #0000ee;
-  --color-accent-cyan: #1155cc;
-  --color-accent-purple: #1814db;
-  --color-accent-orange: #d63941;
-  --color-accent-amber: #fed9d5;
-  --color-accent-yellow: #fed9d5;
-  --color-accent-green: #007b28;
-  --color-accent-red: #d63941;
-  --color-surface: #f2f2f8;
-  --color-surface-lavender: #fde6e5;
-  --color-surface-blue: #fed9d5;
-  --color-surface-raised: #fdfdfd;
-  --color-border: #b0b0b0;
-  --color-border-strong: #fed9d5;
+  --color-text-primary: #364d59;
+  --color-text-heading: #2e3135;
+  --color-text-secondary: #454545;
+  --color-text-muted: #6b7178;
+  --color-text-inverse: #ffffff;
+  --color-accent-blue: #a86f08;
+  --color-accent-blue-bright: #b8790b;
+  --color-accent-cyan: #b8790b;
+  --color-accent-purple: #343697;
+  --color-accent-orange: #feb900;
+  --color-accent-amber: #ffd565;
+  --color-accent-yellow: #feb900;
+  --color-accent-green: #1f7a3f;
+  --color-accent-red: #343697;
+  --color-danger: #c62828;
+  --color-surface: #ffffff;
+  --color-surface-lavender: #efefef;
+  --color-surface-blue: #fff6dd;
+  --color-surface-raised: #ffffff;
+  --color-border: #d9dce3;
+  --color-border-strong: #f1dba6;
 
-  /* ---- Legacy scale aliases (navy → redBus neutrals and blues) ---------- */
-  --color-navy-50: #fdfdfd;
-  --color-navy-100: #f2f2f8;
-  --color-navy-200: #fed9d5;
-  --color-navy-300: #b0b0b0;
-  --color-navy-400: #1155cc;
-  --color-navy-500: #1155cc;
-  --color-navy-600: #0000ee;
-  --color-navy-700: #1155cc;
-  --color-navy-800: #1d1d1d;
-  --color-navy-900: #1d1d1d;
-  --color-navy-950: #1d1d1d;
+  /* ---- Legacy scale aliases (navy → indigo + slate text) --------------- */
+  --color-navy-50: #f7f8fb;
+  --color-navy-100: #e9ebf3;
+  --color-navy-200: #dfe2ea;
+  --color-navy-300: #b5bac8;
+  --color-navy-400: #4b4db0;
+  --color-navy-500: #343697;
+  --color-navy-600: #343697;
+  --color-navy-700: #2a2c7d;
+  --color-navy-800: #4a4f55;
+  --color-navy-900: #2e3135;
+  --color-navy-950: #23262a;
 
-  /* ---- Legacy scale aliases (gold → redBus accent set) ------------------ */
-  --color-gold-50: #fde6e5;
-  --color-gold-100: #fed9d5;
-  --color-gold-200: #fed9d5;
-  --color-gold-300: #fed9d5;
-  --color-gold-400: #fed9d5;
-  --color-gold-500: #d63941;
-  --color-gold-600: #d63941;
-  --color-gold-700: #1155cc;
-  --color-gold-800: #0000ee;
-  --color-gold-900: #1d1d1d;
+  /* ---- Legacy scale aliases (gold → Meenakshi golden yellow) ---------------- */
+  --color-gold-50: #fffaf0;
+  --color-gold-100: #fff4d6;
+  --color-gold-200: #ffe6ad;
+  --color-gold-300: #ffd565;
+  --color-gold-400: #ffc732;
+  --color-gold-500: #feb900;
+  --color-gold-600: #e2a330;
+  --color-gold-700: #b8790b;
+  --color-gold-800: #8a5a08;
+  --color-gold-900: #5c3c05;
 
-  /* ---- Legacy scale aliases (cream → redBus surfaces) ------------------- */
-  --color-cream-50: #fdfdfd;
-  --color-cream-100: #f2f2f8;
-  --color-cream-200: #fde6e5;
-  --color-cream-300: #b0b0b0;
+  /* ---- Legacy scale aliases (cream → flat surfaces) --------------------- */
+  --color-cream-50: #ffffff;
+  --color-cream-100: #efefef;
+  --color-cream-200: #e2e4e8;
+  --color-cream-300: #c8ccd2;
 
-  --color-ink: #1d1d1d;
+  --color-ink: #23262a;
 
-  /* ---- Radii (pinned set) ---------------------------------------------- */
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
-  --radius-2xl: 16px;
-  --radius-3xl: 20px;
-  --radius-4xl: 20px;
+  /* ---- Radii — flat, square cornered surfaces -------------------------- */
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+  --radius-4xl: 0px;
 
-  /* ---- Elevation -------------------------------------------------------- */
+  /* ---- Elevation (soft, restrained) ------------------------------------ */
   --shadow-2xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-sm: 0 2px 4px 0 rgba(0, 0, 0, 0.08), 0 4px 8px 0 rgba(0, 0, 0, 0.08);
-  --shadow-md: 0 2px 4px 0 rgba(0, 0, 0, 0.08), 0 4px 8px 0 rgba(0, 0, 0, 0.08);
-  --shadow-lg: 0 2px 4px 0 rgba(0, 0, 0, 0.08), 0 4px 8px 0 rgba(0, 0, 0, 0.08);
-  --shadow-xl: 0 2px 4px 0 rgba(0, 0, 0, 0.08), 0 4px 8px 0 rgba(0, 0, 0, 0.08);
-  --shadow-2xl: 0 2px 4px 0 rgba(0, 0, 0, 0.08), 0 4px 8px 0 rgba(0, 0, 0, 0.08);
-  --shadow-soft: 0 2px 4px 0 rgba(0, 0, 0, 0.08), 0 4px 8px 0 rgba(0, 0, 0, 0.08);
-  --shadow-card: 0 2px 4px 0 rgba(0, 0, 0, 0.08), 0 4px 8px 0 rgba(0, 0, 0, 0.08);
-  --shadow-float: 0 2px 4px 0 rgba(0, 0, 0, 0.08), 0 4px 8px 0 rgba(0, 0, 0, 0.08);
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 6px 24px 0 rgba(0, 0, 0, 0.09);
+  --shadow-lg: 0 10px 34px 0 rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 14px 44px 0 rgba(0, 0, 0, 0.12);
+  --shadow-2xl: 0 18px 56px 0 rgba(0, 0, 0, 0.14);
+  --shadow-soft: 0 4px 20px 0 rgba(0, 0, 0, 0.06);
+  --shadow-card: 0 4px 24px 0 rgba(0, 0, 0, 0.07);
+  --shadow-float: 0 8px 30px 0 rgba(0, 0, 0, 0.1);
 
   /* ---- Motion ----------------------------------------------------------- */
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
@@ -129,8 +129,8 @@
   }
 
   body {
-    @apply bg-surface font-sans text-color-1 antialiased;
-    background-color: var(--color-surface);
+    @apply font-sans antialiased;
+    background-color: #ffffff;
     color: var(--color-text-primary);
     text-rendering: optimizeLegibility;
   }
@@ -140,10 +140,11 @@
   h3,
   h4 {
     @apply font-display;
-    font-weight: 600;
+    font-weight: 300;
     color: var(--color-text-heading);
     text-wrap: balance;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.01em;
+    line-height: 1.18;
   }
 
   h1 em,
@@ -152,9 +153,8 @@
   .display-xl em,
   .display-lg em,
   .display-md em {
-    font-family: var(--font-sans);
-    font-style: italic;
-    font-weight: 700;
+    font-style: normal !important;
+    font-weight: 300;
   }
 
   p {
@@ -167,13 +167,13 @@
   }
 
   :where(a, button, summary, [tabindex]):focus-visible {
-    outline: 2px solid var(--color-accent-cyan);
+    outline: 2px solid var(--color-gold-600);
     outline-offset: 2px;
-    border-radius: var(--radius-sm);
+    border-radius: 0;
   }
 
   [id] {
-    scroll-margin-top: 6.5rem;
+    scroll-margin-top: 6rem;
   }
 
   img,
@@ -198,7 +198,7 @@
 
 @layer components {
   .shell {
-    @apply mx-auto w-full max-w-[1264px] px-5 sm:px-8 lg:px-12;
+    @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-12;
   }
 
   .section-pad {
@@ -209,113 +209,129 @@
   .brand-gradient {
     background-image: linear-gradient(
       118deg,
-      var(--color-color-6) 0%,
-      var(--color-color-6) 42%,
-      var(--color-color-1) 100%
+      #2b2d80 0%,
+      var(--color-color-2) 48%,
+      #1c1e5c 100%
     );
   }
 
   .brand-gradient-soft {
-    background-image: linear-gradient(
-      135deg,
-      var(--color-color-8) 0%,
-      var(--color-color-9) 100%
-    );
+    background-image: linear-gradient(135deg, #fff6dd 0%, #fde9b8 100%);
   }
 
   /* ---- Eyebrow ----------------------------------------------------------- */
   .eyebrow {
-    @apply inline-flex items-center gap-2 text-[13px] font-semibold tracking-[0.01em];
-    color: var(--color-accent-blue);
+    @apply inline-flex items-center gap-2.5 text-xs font-semibold tracking-[0.2em] uppercase;
+    color: var(--color-gold-700);
   }
 
   .eyebrow::before {
     content: "";
-    width: 6px;
-    height: 6px;
-    border-radius: var(--radius-sm);
-    background: var(--color-accent-orange);
+    width: 22px;
+    height: 2px;
+    background: var(--color-gold-500);
   }
 
   .eyebrow-light {
-    color: var(--color-color-15);
+    color: var(--color-gold-300);
   }
 
   .eyebrow-light::before {
-    background: var(--color-accent-yellow);
+    background: var(--color-gold-500);
   }
 
   .eyebrow-center::after {
     display: none;
   }
 
-  /* ---- Display type ------------------------------------------------------ */
+  /* ---- Display type — light Poppins like Meenakshi Groups -------------------- */
   .display-xl {
-    @apply font-display text-[clamp(2.25rem,4.6vw,3rem)] leading-[1.12] tracking-[-0.02em];
+    @apply font-display text-[clamp(2.4rem,4.8vw,4rem)] leading-[1.1] tracking-[-0.015em];
     color: var(--color-text-heading);
-    font-weight: 700;
+    font-weight: 300;
   }
 
   .display-lg {
-    @apply font-display text-[clamp(1.75rem,3.4vw,2.5rem)] leading-[1.2] tracking-[-0.015em];
+    @apply font-display text-[clamp(1.9rem,3.6vw,3rem)] leading-[1.15] tracking-[-0.01em];
     color: var(--color-text-heading);
-    font-weight: 700;
+    font-weight: 300;
   }
 
   .display-md {
-    @apply font-display text-[clamp(1.5rem,2.4vw,1.75rem)] leading-[1.25] tracking-[-0.01em];
+    @apply font-display text-[clamp(1.45rem,2.4vw,1.9rem)] leading-[1.25] tracking-[-0.005em];
     color: var(--color-text-heading);
-    font-weight: 700;
+    font-weight: 300;
   }
 
   .lead {
-    @apply text-[16px] leading-6 sm:text-[18px] sm:leading-7;
-    color: var(--color-text-primary);
+    @apply text-[16px] leading-[1.8] sm:text-[17px] sm:leading-[1.85];
+    color: var(--color-text-secondary);
+  }
+
+  /* ---- Section title with Konkan/Meenakshi style golden underline ----------- */
+  .section-title {
+    position: relative;
+    padding-bottom: 1.15rem;
+  }
+
+  .section-title::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 64px;
+    height: 3px;
+    background: var(--color-gold-500);
+  }
+
+  .text-center .section-title::after {
+    left: 50%;
+    transform: translateX(-50%);
   }
 
   /* ---- Buttons ----------------------------------------------------------- */
   .btn {
-    @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-md px-5 py-3 text-sm font-semibold leading-none transition-all duration-200;
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold leading-none transition-all duration-200;
     transition-timing-function: var(--ease-standard);
     border: 1px solid transparent;
+    border-radius: 0;
   }
 
   .btn svg {
     @apply size-4 shrink-0;
   }
 
-  /* Primary — redBus red */
+  /* Primary — Meenakshi golden yellow */
   .btn-gold {
-    background: var(--color-accent-red);
-    color: var(--color-color-11);
-    border-color: var(--color-accent-red);
-    box-shadow: var(--shadow-sm);
+    background: var(--color-gold-500);
+    color: #1d1d1d;
+    border-color: var(--color-gold-500);
   }
 
   .btn-gold:hover {
-    background: var(--color-accent-blue);
-    border-color: var(--color-accent-blue);
-    color: var(--color-color-11);
+    background: var(--color-gold-600);
+    border-color: var(--color-gold-600);
+    color: #1d1d1d;
   }
 
   .btn-gold:active {
-    background: var(--color-color-3);
-    border-color: var(--color-color-3);
-    box-shadow: none;
+    background: var(--color-gold-700);
+    border-color: var(--color-gold-700);
+    color: #ffffff;
     transform: translateY(1px);
   }
 
-  /* Secondary brand — redBus blue */
+  /* Secondary brand — deep indigo */
   .btn-navy {
-    background: var(--color-accent-blue);
-    color: var(--color-color-11);
-    border-color: var(--color-accent-blue);
+    background: var(--color-navy-600);
+    color: #ffffff;
+    border-color: var(--color-navy-600);
   }
 
   .btn-navy:hover {
-    background: var(--color-color-3);
-    border-color: var(--color-color-3);
-    color: var(--color-color-11);
+    background: var(--color-navy-700);
+    border-color: var(--color-navy-700);
+    color: #ffffff;
   }
 
   .btn-navy:active {
@@ -323,49 +339,49 @@
   }
 
   .btn-outline {
-    background: var(--color-surface-raised);
-    border-color: var(--color-border);
-    color: var(--color-accent-blue);
+    background: transparent;
+    border-color: #c3c8d0;
+    color: var(--color-text-heading);
   }
 
   .btn-outline:hover {
-    border-color: var(--color-accent-blue-bright);
-    background: var(--color-surface-blue);
-    color: var(--color-accent-blue-bright);
+    border-color: var(--color-gold-500);
+    background: var(--color-gold-50);
+    color: #1d1d1d;
   }
 
   .btn-outline:active {
-    background: var(--color-color-9);
+    background: var(--color-gold-100);
   }
 
   .btn-ghost-light {
-    background: color-mix(in srgb, var(--color-color-11) 4%, transparent);
-    border-color: color-mix(in srgb, var(--color-color-11) 24%, transparent);
-    color: var(--color-color-11);
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.45);
+    color: #ffffff;
   }
 
   .btn-ghost-light:hover {
-    background: color-mix(in srgb, var(--color-color-11) 12%, transparent);
-    border-color: color-mix(in srgb, var(--color-color-11) 44%, transparent);
-    color: var(--color-color-11);
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.75);
+    color: #ffffff;
   }
 
-  /* High-contrast action on brand gradients */
+  /* High-contrast action on indigo / dark bands */
   .btn-sun {
-    background: var(--color-accent-yellow);
-    border-color: var(--color-accent-yellow);
-    color: var(--color-color-1);
+    background: var(--color-gold-500);
+    border-color: var(--color-gold-500);
+    color: #1d1d1d;
   }
 
   .btn-sun:hover {
-    background: var(--color-color-11);
-    border-color: var(--color-color-11);
-    color: var(--color-color-1);
+    background: var(--color-gold-400);
+    border-color: var(--color-gold-400);
+    color: #1d1d1d;
   }
 
   .btn-sun:active {
-    background: var(--color-color-8);
-    border-color: var(--color-color-8);
+    background: var(--color-gold-300);
+    border-color: var(--color-gold-300);
     transform: translateY(1px);
   }
 
@@ -379,10 +395,10 @@
     transform: none;
   }
 
-  /* ---- Text link --------------------------------------------------------- */
+  /* ---- Text link (Meenakshi style "Know more →") ----------------------------- */
   .text-link {
     @apply inline-flex items-center gap-1.5 text-sm font-semibold transition-colors duration-200;
-    color: var(--color-accent-blue);
+    color: var(--color-gold-700);
   }
 
   .text-link svg {
@@ -390,7 +406,7 @@
   }
 
   .text-link:hover {
-    color: var(--color-color-2);
+    color: var(--color-gold-600);
     text-decoration: underline;
     text-underline-offset: 3px;
   }
@@ -401,7 +417,7 @@
 
   /* ---- Card -------------------------------------------------------------- */
   .card {
-    @apply rounded-xl border bg-white;
+    @apply border bg-white;
     border-color: var(--color-border);
     box-shadow: var(--shadow-card);
   }
@@ -409,31 +425,34 @@
   /* ---- Decorative patterns ---------------------------------------------- */
   .pattern-grid {
     background-image:
-      linear-gradient(to right, color-mix(in srgb, var(--color-color-4) 6%, transparent) 1px, transparent 1px),
-      linear-gradient(to bottom, color-mix(in srgb, var(--color-color-4) 6%, transparent) 1px, transparent 1px);
-    background-size: 64px 64px;
+      linear-gradient(to right, rgba(46, 49, 53, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(46, 49, 53, 0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
   }
 
   .pattern-grid-light {
     background-image:
-      linear-gradient(to right, color-mix(in srgb, var(--color-color-11) 7%, transparent) 1px, transparent 1px),
-      linear-gradient(to bottom, color-mix(in srgb, var(--color-color-11) 7%, transparent) 1px, transparent 1px);
-    background-size: 64px 64px;
+      linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 56px 56px;
   }
 
   .pattern-dots {
-    background-image: radial-gradient(
-      color-mix(in srgb, var(--color-color-4) 35%, transparent) 1px,
-      transparent 1px
-    );
-    background-size: 22px 22px;
+    background-image: radial-gradient(rgba(52, 54, 151, 0.16) 1px, transparent 1.2px);
+    background-size: 16px 16px;
+  }
+
+  .pattern-dots-light {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.24) 1px, transparent 1.2px);
+    background-size: 9px 9px;
   }
 
   .gold-text {
     background: linear-gradient(
       100deg,
-      var(--color-color-6) 0%,
-      var(--color-color-4) 100%
+      var(--color-gold-400) 0%,
+      var(--color-gold-500) 45%,
+      var(--color-gold-300) 100%
     );
     -webkit-background-clip: text;
     background-clip: text;
@@ -441,11 +460,7 @@
   }
 
   .gold-text-light {
-    background: linear-gradient(
-      100deg,
-      var(--color-color-8) 0%,
-      var(--color-color-11) 100%
-    );
+    background: linear-gradient(100deg, #ffffff 0%, #ffe6ad 55%, var(--color-gold-500) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -458,40 +473,41 @@
   }
 
   .form-input {
-    @apply w-full rounded-md border px-4 py-3 text-[16px] transition duration-200;
-    border-color: var(--color-border);
-    background: var(--color-surface);
+    @apply w-full border px-4 py-3 text-[16px] transition duration-200;
+    border-color: #cfd3da;
+    background: #ffffff;
     color: var(--color-text-primary);
+    border-radius: 0;
   }
 
   .form-input::placeholder {
-    color: color-mix(in srgb, var(--color-text-primary) 45%, transparent);
+    color: #8a9099;
   }
 
   .form-input:hover {
-    border-color: var(--color-accent-blue);
+    border-color: var(--color-gold-600);
   }
 
   .form-input:focus {
-    border-color: var(--color-accent-blue-bright);
-    background: var(--color-surface-raised);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent-blue-bright) 18%, transparent);
+    border-color: var(--color-gold-500);
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(254, 185, 0, 0.25);
     outline: none;
   }
 
   .form-input[aria-invalid="true"] {
-    border-color: var(--color-accent-red);
-    background: color-mix(in srgb, var(--color-accent-red) 3%, transparent);
+    border-color: var(--color-danger);
+    background: #fff8f8;
   }
 
   .form-input[aria-invalid="true"]:focus {
-    border-color: var(--color-accent-red);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent-red) 14%, transparent);
+    border-color: var(--color-danger);
+    box-shadow: 0 0 0 3px rgba(198, 40, 40, 0.14);
   }
 
   .form-error {
     @apply mt-1.5 hidden items-center gap-1.5 text-xs font-medium;
-    color: var(--color-accent-red);
+    color: var(--color-danger);
   }
 
   .form-error.is-visible {
@@ -537,7 +553,7 @@
     margin: auto;
     overflow-y: auto;
     border: 0;
-    border-radius: var(--radius-xl);
+    border-radius: 0;
     padding: 0;
     background: transparent;
     color: var(--color-color-1);
@@ -545,7 +561,7 @@
   }
 
   .plan-dialog::backdrop {
-    background: color-mix(in srgb, var(--color-color-1) 55%, transparent);
+    background: rgba(16, 18, 40, 0.62);
     backdrop-filter: blur(4px);
   }
 
@@ -558,8 +574,8 @@
   }
 
   .skip-link {
-    @apply fixed top-3 left-3 z-[100] -translate-y-24 rounded-md px-5 py-3 text-sm font-semibold text-white transition-transform duration-200;
-    background: var(--color-accent-red);
+    @apply fixed top-3 left-3 z-[100] -translate-y-24 px-5 py-3 text-sm font-semibold text-white transition-transform duration-200;
+    background: var(--color-navy-600);
   }
 
   .skip-link:focus {

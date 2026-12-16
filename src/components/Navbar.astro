@@ -1,98 +1,51 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { navLinks, site } from '../data/site';
+import { navLinks } from '../data/site';
 
 const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
-const isActive = (href: string) =>
-  href === '/' ? currentPath === '/' : currentPath.startsWith(href);
-
 const links = navLinks.map((link) => ({
   ...link,
-  active: 'external' in link && link.external ? false : isActive(link.href),
+  active: link.href === '/' ? currentPath === '/' : currentPath.startsWith(link.href),
 }));
 ---
 
-<div class="hidden brand-gradient text-navy-100 lg:block">
-  <div class="shell flex h-10 items-center justify-between gap-8 text-xs tracking-[0.02em]">
-    <p class="flex items-center gap-2.5 text-navy-100">
-      <span class="size-1.5 rounded-full bg-gold-400"></span>
-      Thoughtfully structured chit plans, built around people.
-    </p>
-    <div class="flex items-center gap-5">
-      <span class="inline-flex items-center gap-2 text-navy-100">
-        <Icon name="clock" class="size-3.5 text-gold-300" />
-        Mon – Sat · 9:30 AM – 6:30 PM
-      </span>
-      <span class="h-3.5 w-px bg-white/15" aria-hidden="true"></span>
-      <a
-        href={`tel:${site.phoneHref}`}
-        class="inline-flex items-center gap-2 text-navy-100 transition hover:text-gold-300"
-      >
-        <Icon name="phone" class="size-3.5 text-gold-300" />
-        {site.phoneDisplay}
-      </a>
-      <span class="hidden h-3.5 w-px bg-white/15 xl:block" aria-hidden="true"></span>
-      <a
-        href={`mailto:${site.email}`}
-        class="hidden items-center gap-2 text-navy-100 transition hover:text-gold-300 xl:inline-flex"
-      >
-        <Icon name="mail" class="size-3.5 text-gold-300" />
-        {site.email}
-      </a>
-    </div>
-  </div>
-</div>
-
 <header class="site-header sticky top-0 z-50" data-site-header>
   <div
-    class="border-b border-navy-900/[0.08] bg-cream-50/[0.94] backdrop-blur-xl transition-all duration-300"
+    class="border-b border-white/10 bg-[#0b0b0b]/95 backdrop-blur-md transition-all duration-300"
     data-nav-bar
   >
-    <div class="shell flex h-[74px] items-center justify-between gap-6">
+    <div class="shell flex h-[76px] items-center justify-between gap-6">
       <a
         href="/"
-        class="shrink-0 rounded-lg transition-opacity hover:opacity-85"
+        class="shrink-0 transition-opacity hover:opacity-85"
         aria-label="Meenakshi Groups — home"
       >
-        <Logo />
+        <Logo theme="light" />
       </a>
 
-      <nav class="hidden items-center gap-0.5 lg:flex" aria-label="Primary navigation">
+      <nav class="hidden items-center gap-1 lg:flex" aria-label="Primary navigation">
         {
-          links.map((link) =>
-            link.external ? (
-              <a
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="nav-link inline-flex items-center gap-1.5"
-              >
-                {link.label}
-                <Icon name="external" class="size-3 text-gold-600" strokeWidth={1.8} />
-                <span class="sr-only">(opens MyChits in a new tab)</span>
-              </a>
-            ) : (
-              <a
-                href={link.href}
-                class="nav-link"
-                aria-current={link.active ? 'page' : undefined}
-              >
-                {link.label}
-              </a>
-            )
-          )
+          links.map((link) => (
+            <a
+              href={link.href}
+              class="nav-link"
+              aria-current={link.active ? 'page' : undefined}
+            >
+              {link.label}
+            </a>
+          ))
         }
       </nav>
 
       <div class="flex items-center gap-2.5">
-        <a href="/contact" class="btn btn-navy hidden min-h-10 px-5 py-2.5 text-sm sm:inline-flex">
+        <a href="/contact" class="btn btn-gold hidden min-h-10 px-5 py-2.5 text-sm sm:inline-flex">
           Contact Us
-          <Icon name="arrow-up-right" class="size-3.5 text-gold-300" />
+          <Icon name="arrow-right" class="size-3.5" />
         </a>
         <button
           type="button"
-          class="group grid size-11 cursor-pointer place-items-center rounded-full border border-navy-900/15 bg-white text-navy-950 transition hover:border-navy-900/30 hover:bg-cream-100 lg:hidden"
+          class="group grid size-11 cursor-pointer place-items-center border border-white/20 bg-white/5 text-white transition hover:border-gold-400 hover:bg-white/10 lg:hidden"
           aria-expanded="false"
           aria-controls="mobile-menu"
           aria-label="Open navigation menu"
@@ -107,58 +60,40 @@ const links = navLinks.map((link) => ({
 
   <div
     id="mobile-menu"
-    class="site-mobile-menu absolute inset-x-0 top-full border-b border-navy-900/10 bg-cream-50 shadow-card lg:hidden"
+    class="site-mobile-menu absolute inset-x-0 top-full border-b border-white/10 bg-[#0b0b0b] text-white shadow-lg lg:hidden"
     aria-hidden="true"
     data-mobile-menu
   >
     <div class="shell max-h-[calc(100dvh-5rem)] overflow-y-auto py-6">
       <nav aria-label="Mobile navigation">
-        <ul class="divide-y divide-navy-900/[0.07]">
+        <ul class="divide-y divide-white/10">
           {
             links.map((link, index) => (
               <li>
-                {link.external ? (
-                  <a
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="group flex items-center justify-between gap-4 py-4"
-                    data-menu-link
-                  >
-                    <span class="flex items-baseline gap-4">
-                      <span class="font-sans text-xs font-bold tracking-[0.2em] text-gold-600">
-                        {String(index + 1).padStart(2, '0')}
-                      </span>
-                      <span class="font-display text-xl text-navy-950">{link.label}</span>
+                <a
+                  href={link.href}
+                  class="group flex items-center justify-between gap-4 py-4"
+                  aria-current={link.active ? 'page' : undefined}
+                  data-menu-link
+                >
+                  <span class="flex items-baseline gap-4">
+                    <span class="font-sans text-xs font-semibold tracking-[0.2em] text-gold-400">
+                      {String(index + 1).padStart(2, '0')}
                     </span>
-                    <span class="flex items-center gap-1 text-xs font-bold tracking-[0.12em] text-gold-700 uppercase">
-                      MyChits
-                      <Icon name="external" class="size-3.5" />
+                    <span
+                      class:list={[
+                        'font-display text-xl font-light',
+                        link.active ? 'text-gold-400' : 'text-white',
+                      ]}
+                    >
+                      {link.label}
                     </span>
-                  </a>
-                ) : (
-                  <a
-                    href={link.href}
-                    class="group flex items-center justify-between gap-4 py-4"
-                    aria-current={link.active ? 'page' : undefined}
-                    data-menu-link
-                  >
-                    <span class="flex items-baseline gap-4">
-                      <span class="font-sans text-xs font-bold tracking-[0.2em] text-gold-600">
-                        {String(index + 1).padStart(2, '0')}
-                      </span>
-                      <span
-                        class:list={[
-                          'font-display text-xl',
-                          link.active ? 'text-gold-700' : 'text-navy-950',
-                        ]}
-                      >
-                        {link.label}
-                      </span>
-                    </span>
-                    <Icon name="arrow-right" class="size-4 text-navy-900/35 transition group-hover:text-gold-600" />
-                  </a>
-                )}
+                  </span>
+                  <Icon
+                    name="arrow-right"
+                    class="size-4 text-white/35 transition group-hover:text-gold-400"
+                  />
+                </a>
               </li>
             ))
           }
@@ -166,20 +101,13 @@ const links = navLinks.map((link) => ({
       </nav>
 
       <div class="mt-6 grid gap-3">
-        <a href="/contact" class="btn btn-navy w-full" data-menu-link>
+        <a href="/contact" class="btn btn-gold w-full" data-menu-link>
           Contact Us
-          <Icon name="arrow-right" class="text-gold-300" />
+          <Icon name="arrow-right" />
         </a>
-        <div class="flex flex-wrap items-center justify-between gap-3 px-1 pt-2 text-sm text-navy-800">
-          <a href={`tel:${site.phoneHref}`} class="inline-flex items-center gap-2 hover:text-gold-700">
-            <Icon name="phone" class="size-3.5 text-gold-600" />
-            {site.phoneDisplay}
-          </a>
-          <a href={`mailto:${site.email}`} class="inline-flex items-center gap-2 hover:text-gold-700">
-            <Icon name="mail" class="size-3.5 text-gold-600" />
-            {site.email}
-          </a>
-        </div>
+        <p class="px-1 pt-1 text-center text-xs tracking-[0.08em] text-white/55 uppercase">
+          Creating Value | | Cultivating Trust
+        </p>
       </div>
     </div>
   </div>
@@ -189,45 +117,42 @@ const links = navLinks.map((link) => ({
   .site-header .nav-link {
     position: relative;
     display: inline-flex;
-    padding: 0.6rem 0.8rem;
-    border-radius: var(--radius-md);
+    align-items: center;
+    padding: 0.6rem 0.85rem;
     font-family: var(--font-sans);
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.01em;
-    color: var(--color-color-4);
-    transition:
-      color 0.2s ease,
-      background-color 0.2s ease;
+    color: rgba(255, 255, 255, 0.76);
+    transition: color 0.2s ease;
   }
 
   .site-header .nav-link::after {
     content: '';
     position: absolute;
-    left: 50%;
-    bottom: 0.1rem;
-    width: 0;
+    left: 0.85rem;
+    right: 0.85rem;
+    bottom: 0.15rem;
     height: 2px;
-    border-radius: var(--radius-sm);
-    background: var(--color-accent-cyan);
-    transform: translateX(-50%);
-    transition: width 0.2s var(--ease-standard);
+    background: var(--color-gold-500);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s var(--ease-standard);
   }
 
   .site-header .nav-link:hover,
   .site-header .nav-link[aria-current='page'] {
-    color: var(--color-color-3);
-    background: var(--color-color-19);
+    color: #ffffff;
   }
 
   .site-header .nav-link:hover::after,
   .site-header .nav-link[aria-current='page']::after {
-    width: 1.35rem;
+    transform: scaleX(1);
   }
 
   .site-header.is-scrolled [data-nav-bar] {
-    background-color: color-mix(in srgb, var(--color-color-10) 97%, transparent);
-    box-shadow: var(--shadow-md);
+    background-color: #000000;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
   }
 
   .site-mobile-menu {
@@ -280,11 +205,7 @@ const links = navLinks.map((link) => ({
       return;
     }
 
-    if (
-      event.key === 'Tab' &&
-      toggle?.getAttribute('aria-expanded') === 'true' &&
-      menu
-    ) {
+    if (event.key === 'Tab' && toggle?.getAttribute('aria-expanded') === 'true' && menu) {
       // Keep keyboard focus inside the open menu.
       const focusables = [toggle, ...menu.querySelectorAll<HTMLElement>('a[href], button')];
       const first = focusables[0];

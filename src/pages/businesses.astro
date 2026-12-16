@@ -1,0 +1,390 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { businesses, brands, journey, verticals } from '../data/content';
+---
+
+<MainLayout title="Businesses" description={businesses.intro} image="/images/meenakshi/businesses-hero.png">
+  <PageHero
+    eyebrow={businesses.eyebrow}
+    title={businesses.title}
+    description={`${businesses.subtitle} ${businesses.intro}`}
+    image={businesses.image}
+  />
+
+  <!-- Our Journey -->
+  <section id="journey" class="relative isolate overflow-hidden bg-[#191b45] text-white">
+    <img
+      src="/images/meenakshi/journey-bg.jpg"
+      alt=""
+      width="1847"
+      height="778"
+      class="absolute inset-0 size-full object-cover object-center opacity-20"
+      loading="lazy"
+      decoding="async"
+      aria-hidden="true"
+    />
+    <div
+      class="absolute inset-0 bg-[linear-gradient(100deg,rgba(18,20,58,0.97)_0%,rgba(33,35,104,0.92)_55%,rgba(18,20,58,0.88)_100%)]"
+      aria-hidden="true"
+    >
+    </div>
+    <div class="absolute inset-0 pattern-dots-light opacity-25" aria-hidden="true"></div>
+
+  
+  </section>
+
+  <!-- Our Businesses -->
+  <section id="brands" class="relative overflow-hidden bg-cream-100">
+    <div class="absolute bottom-0 left-0 h-80 w-80 pattern-dots opacity-40" aria-hidden="true"></div>
+
+    <div class="shell section-pad relative">
+      <div class="reveal max-w-3xl">
+        <p class="eyebrow">Our Businesses</p>
+        <h2 class="display-lg section-title mt-5">The Companies Behind the Group</h2>
+        <p class="lead mt-7">
+          From chit funds and gold savings to technology, plantations and jewellery — meet the brands carrying the
+          Meenakshi Groups standard of trust into everyday life.
+        </p>
+      </div>
+
+      <ul class="reveal mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          brands.map((brand, index) => (
+            <li class="brand-card">
+              <div class="flex items-start justify-between gap-4">
+                <span class="grid size-12 place-items-center bg-gold-100 text-gold-700">
+                  <Icon name={brand.icon} class="size-5" />
+                </span>
+                <span class="font-sans text-[11px] font-semibold tracking-[0.18em] text-[#9096a0] tabular-nums">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+              </div>
+
+              <p class="mt-6 font-sans text-[11px] font-semibold tracking-[0.2em] text-[#343697] uppercase">
+                {brand.category}
+              </p>
+              <h3 class="mt-2 font-display text-[1.25rem] leading-snug font-normal text-[#2e3135]">{brand.name}</h3>
+              <p class="mt-3 text-sm leading-[1.8] text-[#454545]">{brand.description}</p>
+
+              <div class="mt-auto border-t border-[#2e3135]/10 pt-4">
+                {brand.href && brand.domain ? (
+                  <div class="flex flex-wrap items-center justify-between gap-3">
+                    <a href={brand.href} target="_blank" rel="noopener noreferrer" class="brand-link">
+                      Visit website
+                      <Icon name="external" class="size-3.5" />
+                    </a>
+                    <span class="font-sans text-xs text-[#6b7178]">{brand.domain}</span>
+                  </div>
+                ) : (
+                  <p class="flex items-center gap-2 font-sans text-xs text-[#6b7178]">
+                    <span class="size-1.5 shrink-0 rounded-full bg-gold-500" aria-hidden="true"></span>
+                    Group venture
+                  </p>
+                )}
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  /* ---- Horizontally scrolling journey cards ------------------------------ */
+  .horizon-arrow {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+    cursor: pointer;
+    transition:
+      border-color 0.2s ease,
+      background-color 0.2s ease,
+      color 0.2s ease,
+      opacity 0.2s ease;
+  }
+
+  .horizon-arrow:hover:not(:disabled) {
+    border-color: var(--color-gold-500);
+    background: var(--color-gold-500);
+    color: #1d1d1d;
+  }
+
+  .horizon-arrow:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  .journey-track {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+  }
+
+  .journey-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .journey-list {
+    display: flex;
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    width: max-content;
+  }
+
+  .journey-card {
+    display: flex;
+    flex-direction: column;
+    width: min(82vw, 370px);
+    scroll-snap-align: start;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-top: 3px solid var(--color-gold-500);
+    background: rgba(11, 13, 40, 0.72);
+    padding: 1.75rem;
+    backdrop-filter: blur(2px);
+  }
+
+  @media (min-width: 640px) {
+    .journey-card {
+      padding: 2rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .journey-track {
+      scroll-behavior: auto;
+    }
+  }
+
+  /* ---- Verticals tabs ---------------------------------------------------- */
+  .v-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  html:not(.js) .v-tabs {
+    display: none;
+  }
+
+  .v-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.6rem 0.95rem;
+    border: 1px solid rgba(46, 49, 53, 0.14);
+    background: #ffffff;
+    color: #454545;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.2;
+    cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .v-tab:hover {
+    border-color: var(--color-gold-500);
+    color: #1d1d1d;
+  }
+
+  .v-tab.is-active {
+    border-color: var(--color-gold-500);
+    background: var(--color-gold-500);
+    color: #1d1d1d;
+    font-weight: 600;
+  }
+
+  html.js .v-panel:not(.is-active) {
+    display: none;
+  }
+
+  html.js .v-panel.is-active {
+    animation: v-panel-in 0.35s var(--ease-out-soft) both;
+  }
+
+  @keyframes v-panel-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html.js .v-panel.is-active {
+      animation: none;
+    }
+  }
+
+  /* ---- Business brand cards ---------------------------------------------- */
+  .brand-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgba(46, 49, 53, 0.1);
+    background: #ffffff;
+    padding: 1.75rem;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  .brand-card:hover {
+    border-color: var(--color-gold-500);
+    box-shadow: var(--shadow-card);
+    transform: translateY(-2px);
+  }
+
+  .brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 600;
+    color: #343697;
+    transition: color 0.2s ease;
+  }
+
+  .brand-link:hover {
+    color: var(--color-gold-700);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .brand-card {
+      transition: none;
+    }
+
+    .brand-card:hover {
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  /* ---- Journey scroller --------------------------------------------------- */
+  const track = document.querySelector<HTMLElement>('[data-journey-track]');
+  if (track) {
+    const prev = document.querySelector<HTMLButtonElement>('[data-journey-prev]');
+    const next = document.querySelector<HTMLButtonElement>('[data-journey-next]');
+    const progress = document.querySelector<HTMLElement>('[data-journey-progress]');
+
+    const step = () => {
+      const card = track.querySelector<HTMLElement>('[data-journey-card]');
+      const gap = 20;
+      return card ? card.getBoundingClientRect().width + gap : track.clientWidth * 0.8;
+    };
+
+    const update = () => {
+      const max = track.scrollWidth - track.clientWidth;
+      if (prev) prev.disabled = track.scrollLeft <= 2;
+      if (next) next.disabled = track.scrollLeft >= max - 2;
+      if (progress) {
+        const ratio = max > 0 ? Math.min(1, Math.max(0, track.scrollLeft / max)) : 0;
+        progress.style.width = `${Math.max(ratio * 100, 6)}%`;
+      }
+    };
+
+    prev?.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+    next?.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+
+  /* ---- Verticals tabs ----------------------------------------------------- */
+  const tabList = document.querySelector<HTMLElement>('[data-v-tabs]');
+  if (tabList) {
+    const tabs = Array.from(tabList.querySelectorAll<HTMLButtonElement>('[data-v-tab]'));
+    const panels = Array.from(document.querySelectorAll<HTMLElement>('[data-v-panel]'));
+    const live = document.querySelector<HTMLElement>('[data-v-live]');
+
+    const activate = (id: string, options: { focusTab?: boolean; scroll?: boolean } = {}) => {
+      const target = tabs.find((tab) => tab.dataset.vTab === id);
+      if (!target) return false;
+
+      tabs.forEach((tab) => {
+        const active = tab === target;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
+      });
+      panels.forEach((panel) => {
+        const active = panel.dataset.vPanel === id;
+        panel.classList.toggle('is-active', active);
+        panel.hidden = !active;
+      });
+      if (live) live.textContent = `${target.textContent?.trim() ?? ''} selected`;
+      if (options.focusTab) target.focus();
+      if (options.scroll) {
+        const panel = document.getElementById(id);
+        panel?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      return true;
+    };
+
+    const syncFromHash = (scroll: boolean) => {
+      const hash = decodeURIComponent(window.location.hash.replace(/^#/, ''));
+      if (hash && panels.some((panel) => panel.dataset.vPanel === hash)) {
+        activate(hash, { scroll });
+        return true;
+      }
+      return false;
+    };
+
+    // Hide inactive panels only once JS is ready to manage them.
+    panels.forEach((panel) => {
+      panel.hidden = !panel.classList.contains('is-active');
+    });
+
+    tabList.addEventListener('click', (event) => {
+      const tab = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-v-tab]');
+      if (tab?.dataset.vTab) activate(tab.dataset.vTab);
+    });
+
+    tabList.addEventListener('keydown', (event) => {
+      const current = tabs.indexOf(document.activeElement as HTMLButtonElement);
+      if (current < 0) return;
+      let nextIndex: number | null = null;
+
+      if (event.key === 'ArrowRight') nextIndex = (current + 1) % tabs.length;
+      else if (event.key === 'ArrowLeft') nextIndex = (current - 1 + tabs.length) % tabs.length;
+      else if (event.key === 'Home') nextIndex = 0;
+      else if (event.key === 'End') nextIndex = tabs.length - 1;
+
+      if (nextIndex !== null) {
+        event.preventDefault();
+        const nextTab = tabs[nextIndex];
+        activate(nextTab.dataset.vTab ?? '', { focusTab: true });
+      }
+    });
+
+    const initialScroll = !syncFromHash(true);
+
+    window.addEventListener('hashchange', () => {
+      syncFromHash(true);
+    });
+
+    if (!initialScroll && window.location.hash) {
+      // Non-vertical hash (e.g. #journey) — let the browser scroll normally.
+    }
+  }
+</script>

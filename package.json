@@ -3,7 +3,7 @@
   "type": "module",
   "version": "1.0.0",
   "private": true,
-  "description": "Premium corporate website for Meenakshi Groups — chit fund and financial services.",
+  "description": "Corporate website for Kapil Group — chit funds, financial services, technology, real estate, media, healthcare and more.",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",

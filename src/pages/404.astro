@@ -4,36 +4,50 @@ import Icon from '../components/Icon.astro';
 ---
 
 <MainLayout title="Page Not Found" description="The page you are looking for could not be found." noindex>
-  <section class="relative overflow-hidden bg-cream-50 py-24 sm:py-32">
-    <div class="absolute inset-0 pattern-grid opacity-60 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" aria-hidden="true"></div>
-    <div class="absolute top-1/2 left-1/2 h-[32rem] w-[32rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold-200/25 blur-3xl" aria-hidden="true"></div>
+  <section class="relative isolate overflow-hidden bg-[#14163a] py-24 text-white sm:py-32">
+    <img
+      src="/images/meenakshi/hero-2.jpg"
+      alt=""
+      width="1200"
+      height="640"
+      class="absolute inset-0 size-full object-cover object-center opacity-15"
+      loading="lazy"
+      decoding="async"
+      aria-hidden="true"
+    />
+    <div
+      class="absolute inset-0 bg-[linear-gradient(100deg,rgba(12,14,44,0.97)_0%,rgba(36,38,116,0.9)_55%,rgba(12,14,44,0.86)_100%)]"
+      aria-hidden="true"
+    >
+    </div>
+    <div class="absolute inset-0 pattern-dots-light opacity-25" aria-hidden="true"></div>
+    <div class="absolute inset-x-0 top-0 h-1 bg-gold-500" aria-hidden="true"></div>
 
     <div class="shell relative">
       <div class="mx-auto max-w-2xl text-center">
-        <span class="mx-auto grid size-16 place-items-center rounded-full border border-gold-300 bg-gold-50 text-gold-700">
-          <Icon name="compass" class="size-7" />
-        </span>
-        <p class="mt-8 font-display text-[clamp(5rem,14vw,9rem)] leading-none tracking-[-0.05em] text-navy-950/10">
+        <p class="eyebrow eyebrow-light justify-center">Page Not Found</p>
+        <p class="mt-6 font-display text-[clamp(6rem,16vw,10rem)] leading-none font-light tracking-[-0.03em] text-gold-500 select-none">
           404
         </p>
-        <h1 class="mt-2 font-display text-[clamp(2rem,4vw,3rem)] leading-tight text-navy-950">
-          This path seems to have
-          <em class="font-display text-gold-600 italic">moved.</em>
+        <h1 class="mx-auto mt-4 max-w-xl font-display text-[clamp(1.9rem,3.6vw,2.75rem)] leading-tight font-light text-white">
+          This path seems to have moved.
         </h1>
-        <p class="mx-auto mt-5 max-w-md text-sm leading-7 text-navy-800">
+        <p class="mx-auto mt-5 max-w-md text-[15px] leading-[1.85] text-white/78">
           The page you are looking for may no longer exist. Let’s get you back to something useful.
         </p>
-        <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-          <a href="/" class="btn btn-gold">
+        <div class="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+          <a href="/" class="btn btn-gold group">
             Return Home
-            <Icon name="arrow-right" />
+            <Icon name="arrow-right" class="transition-transform duration-300 group-hover:translate-x-0.5" />
           </a>
-          <a href="/chit-plans" class="btn btn-outline">
-            Explore Chit Plans
-            <Icon name="arrow-up-right" class="text-gold-600" />
+          <a href="/businesses" class="btn btn-ghost-light">
+            Explore Our Businesses
+            <Icon name="arrow-right" />
           </a>
         </div>
       </div>
     </div>
+
+    <div class="absolute inset-x-0 bottom-0 h-1 bg-gold-500" aria-hidden="true"></div>
   </section>
 </MainLayout>
