@@ -1,9 +1,9 @@
 export const site = {
   name: 'Meenakshi Groups',
   legalName: 'Meenakshi Groups',
-  tagline: 'Creating Value | | Cultivating Trust',
+  tagline: 'Building Trust | | Creating Tomorrow',
   description:
-    'Meenakshi Groups — from a startup in 1981 to a conglomerate today, with businesses across chit funds, financial services, fintech, technology, real estate, media, agriculture, healthcare and more.',
+    'Meenakshi Groups — from a startup in 2016 to a conglomerate today, with businesses across chit funds, financial services, fintech, technology, real estate, media, agriculture, healthcare and more.',
   url: 'https://www.meenakshigroups.com',
   email: 'support.meenakshigroups@gmail.com',
   phoneDisplay: '+91 94839 00777',

@@ -108,7 +108,7 @@ export const about = {
     regards: 'Warm regards,',
     name: 'Chandrashekar shekar',
     role: 'Chairman- Meenakshi Consultancy Services Pvt. Ltd.',
-    photo: 'public/images/meenakshi/chairman.jpg',
+    photo: '/images/meenakshi/chairmanphoto.png',
   },
   mission: {
     heading: 'Our Mission',
@@ -730,7 +730,7 @@ export const brands = [
 
 export const businesses = {
   eyebrow: 'Businesses',
-  title: 'From a Startup in 2012 To a Conglomerate Today',
+  title: 'From a Startup in 2016 To a Conglomerate Today',
   subtitle: 'Accompany Us Down the Memory Lane.',
   intro:
     'What is today a conglomerate of successful ventures was once a startup. The journey of Meenakshi Groups can be best described as “unstoppable” as year after year, it expanded and branched out to become one of the most elite business groups in India.',
