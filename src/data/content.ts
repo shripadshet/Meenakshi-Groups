@@ -86,12 +86,15 @@ export const about = {
   message: {
     heading: 'Promoters Message',
     greeting: 'Dear Stakeholders of Meenakshi Groups,',
-    before: [
-      'On completion of over four decades of journey of ‘Meenakshi Groups’, I share my thoughts, with all the stakeholders, with regard to our journey till now and journey ahead of us.',
-      'With a view to wean away fresh graduates from being influenced by extremist activities in northern Telangana, ‘Meenakshi Groups’ was born on 1st May, 1981, in Karimnagar District of erstwhile Andhra Pradesh State, India.',
-      'Fresh graduates from local colleges in districts were recruited by empowering them, to conduct all business operations themselves i.e. onboarding customers, serving them to the best of ability, in an absolutely transparent manner, by fulfilling what is committed, without infringing any law of the land.',
-      'With this in view, the ‘Group’ added new business activities, each year, either by way of expansion or entering totally new lines of business.',
-    ],
+before: [
+  'As Meenakshi Groups completes over four decades of its journey, I would like to share my thoughts with all our stakeholders about our journey so far and the road ahead.',
+  
+  'With the vision of steering fresh graduates away from extremist influences in northern Telangana, Meenakshi Groups was established on 1st May 2016 in Bengaluru District, in the erstwhile State of Karnataka, India.',
+  
+  'Fresh graduates from local colleges across various districts were recruited and empowered to independently manage business operations. They were entrusted with responsibilities such as onboarding customers and providing the best possible service through complete transparency, fulfilling every commitment, and adhering to all applicable laws.',
+  
+  'With this vision in mind, the Group expanded its business activities every year, either by entering entirely new sectors or by expanding its existing operations.'
+],
     valuesTitle: 'Our Core Values:',
     values: [
       'To be transparent and equitable in all dealings with stakeholders by fulfilling all promises made, whether in pandemic or otherwise.',
@@ -107,7 +110,7 @@ export const about = {
     ],
     regards: 'Warm regards,',
     name: 'Chandrashekar shekar',
-    role: 'Chairman- Meenakshi Consultancy Services Pvt. Ltd.',
+    role: 'Chairman- Meenakshi IT Solutions Pvt. Ltd.',
     photo: '/images/meenakshi/chairmanphoto.png',
   },
   mission: {
@@ -406,10 +409,10 @@ export const verticals: Vertical[] = [
     icon: 'coins',
     image: '/images/meenakshi/v-chit-funds.jpg',
     paragraphs: [
-      'Established in 1981, Meenakshi Consultancy Services Pvt. Ltd. (Formerly Meenakshi Chit Funds Pvt. Ltd.) is the esteemed flagship company of the renowned Meenakshi Groups. With a rich history and unwavering commitment to excellence, it has emerged as a trusted leader in the Chits business. Through strategic expansion, it now operates six subsidiaries in diverse regions, reflecting visionary leadership and solidifying its position as an industry pioneer.',
+      'Established in 1981,  Meenakshi IT Solutions Pvt. Ltd. (Formerly Meenakshi Chit Funds Pvt. Ltd.) is the esteemed flagship company of the renowned Meenakshi Groups. With a rich history and unwavering commitment to excellence, it has emerged as a trusted leader in the Chits business. Through strategic expansion, it now operates six subsidiaries in diverse regions, reflecting visionary leadership and solidifying its position as an industry pioneer.',
     ],
     companies: [
-      'Meenakshi Consultancy Services Pvt. Ltd.',
+      'Meenakshi IT Solutions Pvt. Ltd.',
       'Meenakshi Chits(Karnataka) Pvt. Ltd.',
       'Meenakshi Chits(Hyderabad) Pvt. Ltd.',
       'Meenakshi Chits(Kakatiya) Pvt. Ltd.',
