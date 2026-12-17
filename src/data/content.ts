@@ -53,8 +53,8 @@ export const home = {
       'Trust is an asset that is built over time. Through the decades, we have persevered to maintain uncompromising standards of service in every business segment that we have forayed into.\n\nOur exemplary standards of service have helped us create an unmatched legacy of customer service that inspires people to place undying loyalty and trust in us.',
   },
   journey: {
-    heading: 'Enriching Lives and Businesses, Since 2012',
-    text: 'From a modest chit-fund company in 2012 to a dynamic and impactful corporate powerhouse, the Meenakshi Groups has come a long way in diversifying its presence across a comprehensive range of services with a whopping operational network across several cities and states. Today, our broad-ranging industrial prowess is driving a great transformation of businesses and customer experiences. This accomplishment exemplifies how we yearn for growth as the only constant.',
+    heading: 'Enriching Lives and Businesses, Since 2016',
+    text: 'From a modest chit-fund company in 2016 to a dynamic and impactful corporate powerhouse, the Meenakshi Groups has come a long way in diversifying its presence across a comprehensive range of services with a whopping operational network across several cities and states. Today, our broad-ranging industrial prowess is driving a great transformation of businesses and customer experiences. This accomplishment exemplifies how we yearn for growth as the only constant.',
     link: { label: 'Know More', href: '/businesses' },
     image: '/images/meenakshi/journey-bg.jpg',
   },
@@ -78,8 +78,8 @@ export const about = {
     'At Meenakshi Groups, we are building a diverse business ecosystem focused on financial growth, technology, and customer value. From our roots in chit funds, we have expanded into multiple business verticals, offering integrated solutions across Chit Funds, Chit Fund Management Software, Gold Savings Schemes, Digital Gold, Plantation & Nursery, Information Technology, Gold Retail, and Jewellery. Through our ventures, including MyChits, ChitXpert, Suvarna Bhagya, Kuberangold, Meenakshi Plantation, Meenakshi IT Solutions, MGP Gold, and Kuberangold Palace, we strive to deliver trusted services, innovative solutions, and lasting value to our customers.',
   image: '/images/meenakshi/about-hero.jpg',
   stats: [
-    { value: '4', label: 'Locations' },
-    { value: '10', label: 'Crores Turnover' },
+    { value: '10', label: 'Locations' },
+    { value: '500+ ', label: 'Lacks Turnover' },
     { value: '50,', label: 'Gainfully Employed' },
     { value: '2,000', label: 'Happy Customers' },
   ],
